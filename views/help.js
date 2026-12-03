@@ -15,7 +15,7 @@
           <h2>O co chodzi w tej apce</h2>
           <p>
             Hub do wizualizacji wyników kolejnych edycji własnego benchmarka LLM.
-            Każda zakładka <code>Experiment N</code> = osobny zestaw runów
+            Każda zakładka <code>Etap N</code> = osobny zestaw runów
             (inne hardware, inne prompty, inna metodologia samplera).
             Wspólny widok <code>Models</code> trzyma rejestr modeli z metadanymi GGUF —
             niezależny od konkretnego eksperymentu.
@@ -165,7 +165,7 @@
         </section>
 
         <section class="panel">
-          <h2>Experiment 3 — co tam jest</h2>
+          <h2>Etap 3 — co tam jest</h2>
           <p>
             <strong>Hardware:</strong> RTX 3060 12 GB, Windows 11.
             Stack: <code>llama-server.exe</code> natywnie (bez SDK), per-model
@@ -178,7 +178,7 @@
             <code>thinking</code> w <code>models.py</code>).
           </p>
           <p>
-            <strong>Stage switch</strong> w widoku Experiment 3:
+            <strong>Stage switch</strong> w widoku Etap 3:
           </p>
           <table class="help-table">
             <tr><td><code>no_thinking</code></td><td>Thinking mode wyłączony albo niedostępny. 17 modeli.</td></tr>

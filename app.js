@@ -55,6 +55,7 @@ window.APP_STATE = (function () {
     "experiment3": () => window.renderExperiment3(VIEW),
     "etap4": () => window.renderEtap4(VIEW),
     "etap5": () => window.renderEtap5(VIEW),
+    "etap5b": () => window.renderEtap5B(VIEW),
     "quant": () => window.renderQuant(VIEW),
     "drafters": () => window.renderDrafters(VIEW),
     "kvq": () => window.renderKVQ(VIEW),

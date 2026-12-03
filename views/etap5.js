@@ -16,7 +16,7 @@
     return `<span class="grade-pill" style="background:${gradeColor(grade)};color:${textOnGrade(grade)}">${txt}</span>`;
   }
 
-  function sampleBlock(s) {
+  function sampleBlock(s, BL = "16k") {
     const reasoning = s.reasoning && s.reasoning.trim();
     return html`
       <div class="sample-block">
@@ -31,11 +31,12 @@
           ${s.trunc_flag ? `<span class="tag bad">${s.trunc_flag}</span>` : ""}
           ${s.source32k && s.source32k.startsWith("dogrywka") ? `<span class="tag" title="próbka ucięta na 16k (${s.orig_predicted_n ?? "?"} tok), przeliczona do 32k: ${s.source32k.endsWith("continue") ? "dogenerowanie od zapisanych 16k" : "pełne przeliczenie od zera"}">32k · ${s.source32k.endsWith("continue") ? "dogen." : "od zera"}</span>` : ""}
           ${s.grade != null ? `<span class="lbl">ocena:</span>${cellGradePill(s.grade)}` : ""}
-          ${s.grade_16k !== undefined ? `<span class="lbl">16k:</span>${cellGradePill(s.grade_16k)}` : ""}
+          ${s.source32k === "budget16k" ? `<span class="tag" title="przebieg z budżetem myślenia 16k dał inną odpowiedź niż Etap 5 (tam ${s.orig_predicted_n ?? "—"} tok); ocena z paczek 21–25">budżet 16k</span>` : ""}
+          ${s.grade_16k !== undefined ? `<span class="lbl">${BL}:</span>${cellGradePill(s.grade_16k)}` : ""}
           <span class="lbl" style="margin-left:auto">${s.finish_reason || ""}</span>
         </div>
         ${s.grade_note ? `<div class="muted" style="font-size:12px; margin: 4px 0 6px">${escapeHtml(s.grade_note)}</div>` : ""}
-        ${s.grade_note_16k ? `<div class="muted" style="font-size:11.5px; margin: 0 0 6px; opacity:.75">16k: ${escapeHtml(s.grade_note_16k)}</div>` : ""}
+        ${s.grade_note_16k ? `<div class="muted" style="font-size:11.5px; margin: 0 0 6px; opacity:.75">${BL}: ${escapeHtml(s.grade_note_16k)}</div>` : ""}
         ${reasoning ? html`
           <details class="sample-reasoning">
             <summary>reasoning trace (${reasoning.length} znaków)</summary>
@@ -46,8 +47,11 @@
     `;
   }
 
-  window.renderEtap5 = function (root) {
-    const e4 = window.DATA.etap5;
+  // 2026-12-03: one view for two tabs — Etap 5 (32k view, base column 16k) and Etap 5B (WT + reasoning budget 16k,
+  // base column E5). cfg: dataKey, pfKey, stages (subnav buttons), title, intro(e4, prompts), replacedTxt(n).
+  function renderEtapView(root, cfg) {
+    const e4 = window.DATA[cfg.dataKey];
+    const BL = e4.base_label || "16k";
     const models = window.DATA.models;
     const prompts = e4.prompts;
     const baseMeta = e4.model_configs;
@@ -95,9 +99,10 @@
       avg_grade: "desc", median_decode_tps: "desc",
       median_predicted_n: "desc", median_wall_seconds: "asc",
     };
-    const state = { stage: APP_STATE.get("stage", "no_thinking"), sortBy: "avg_grade", sortDir: "desc",
+    const stage0 = APP_STATE.get("stage", "no_thinking");
+    const state = { stage: cfg.stages.includes(stage0) ? stage0 : cfg.stages[0], sortBy: "avg_grade", sortDir: "desc",
                     vbX: APP_STATE.get("vbX", "mean_wall_seconds"), vbZoom: APP_STATE.get("vbZoom", false),
-                    pf: APP_STATE.get("e5PF", "all") };
+                    pf: APP_STATE.get(cfg.pfKey, "all") };
     // Verbosity axis: wall = what you wait (engine speed × answer length + prefill); tokens = length alone.
     const VB = {
       mean_wall_seconds: {
@@ -143,25 +148,7 @@
     }
 
     root.innerHTML = html`
-      <h1 class="section-title">Etap 5 — RTX 3090 · limit 32k</h1>
-      <p class="section-sub">
-        <strong>Hardware:</strong> RTX 3090 24 GB · llama-server 2.64 natywnie, zamrożony layout/ctx per model (bez <code>--fit</code>), KV f16.
-        <strong>Prompty:</strong> nowy zestaw ${prompts.length} promptów (8 z Etapu 4 + 12 nowych z ocenami maszynowymi), max_tokens 16000,
-        <strong>dogrywka do 32000</strong> (2026-11-08…11): każdy test ucięty na 16k (351 próbek) przeliczony do 32k — dogenerowanie od zapisanych 16k
-        (prefiks zweryfikowany tokenizerem) albo od zera; ocena tych próbek (paczki 8–10) zastępuje ocenę z 16k. Bez dogrywki: Nanbeige i <code>longctx_qa_hard</code>.
-        Kolumna <strong>Δ 16k</strong> i przerywana kreska na pasku = wynik przy limicie 16k; próbki z dogrywki mają znacznik <span class="tag">32k</span> i ocenę z 16k obok.
-        <strong>Zakres:</strong> ${e4.no_thinking.leaderboard.length} wpisów no_thinking,
-        ${e4.with_thinking.leaderboard.length} with_thinking × 5 sampli; sampler producenta.
-        Muse-Glimmer nie ma wyłącznika thinking — <span class="mono">@low</span> to <code>reasoning_strength=low</code> (WT).
-        Nanbeige NT bez longctx (19 promptów), Olmo-3-Think N=3.
-        <strong>Oceny (2026-11-04):</strong> ślepa ocena Sonnet 5.5 wg <code>eval_etap5/benchmark_criteria_v3.md</code> v3.1
-        + sprawdzenia maszynowe (pytest z mutantami, PostgreSQL 16, javac doclint, testy Java, liczenie słów, longctx);
-        ocena komórki = <strong>średnia próbek</strong>. Kontrole (gemma-4-12b NT, gemma-4-e4b WT) w każdej z 7 paczek.
-        <strong>Strata (paczka 11, 2026-11-11):</strong> Qwen3.8-Flash-Next na silniku <strong>Strata v0.2.13.1 / engine 0.1.59</strong>, pełny przebieg od nowa przy max_tokens 32000 i zegarach jak llama (mem P3, core ≤1000)
-        (wpisy <span class="mono">strata/…</span>: IQ2_XS, Swift 1.5, Coder IQ1_M; low-RAM, KV int8, MTP) — WT na <code>reasoning_effort=medium</code>, Swift na domyślnym.
-        Δ 16k dla Straty = różnica względem starego przebiegu 0.1.56 (P2, 16k, paczka 7) — w granicach szumu; Strata <strong>nie jest powtarzalna</strong> przy stałym seedzie (test 2026-11-11).
-        <strong>all</strong> łączy NT i WT. Klik w nazwę modelu lub komórkę → szczegóły.
-      </p>
+      ${cfg.intro(e4, prompts)}
 
       <div class="e3-grid">
         <section class="panel">
@@ -204,22 +191,22 @@
 
     document.getElementById("subnav").innerHTML = `
       <div class="stage-switch" id="stage-switch">
-        <button data-stage="no_thinking">no_thinking</button>
+        ${cfg.stages.includes("no_thinking") ? `<button data-stage="no_thinking">no_thinking</button>` : ""}
         <button data-stage="with_thinking">with_thinking${graded.with_thinking ? "" : " ⏳"}</button>
-        <button data-stage="all">all${graded.with_thinking ? "" : " ⏳"}</button>
+        ${cfg.stages.includes("all") ? `<button data-stage="all">all${graded.with_thinking ? "" : " ⏳"}</button>` : ""}
       </div>
       <div class="pf-wrap" id="e5-pf"></div>
     `;
     // 2026-11-17: shared prompt filter (charts/promptfilter.js) — recomputes leaderboard + scatter over a subset
     PromptFilter.select(document.getElementById("e5-pf"), prompts, state.pf, v => {
-      state.pf = v; APP_STATE.set("e5PF", v); renderAll();
+      state.pf = v; APP_STATE.set(cfg.pfKey, v); renderAll();
     });
     const switchEl = document.getElementById("stage-switch");
     for (const b of switchEl.querySelectorAll("button")) b.classList.toggle("active", b.dataset.stage === state.stage);
     for (const btn of switchEl.querySelectorAll("button")) {
       btn.addEventListener("click", () => {
         state.stage = btn.dataset.stage;
-        APP_STATE.set("stage", state.stage);
+        if (cfg.stages.length > 1) APP_STATE.set("stage", state.stage);
         for (const b of switchEl.querySelectorAll("button")) b.classList.toggle("active", b === btn);
         renderAll();
       });
@@ -293,7 +280,7 @@
         <div class="drawer-prompt">${escapeHtml(p.prompt)}</div>
         <div style="display:flex; gap: var(--space-3); margin-bottom: var(--space-3); flex-wrap:wrap">
           <span>${cellGradePill(cell.grade)} ocena (średnia próbek)</span>
-          ${cell.grade_16k != null && Math.abs(cell.grade_16k - (cell.grade ?? 0)) >= 0.005 ? `<span class="muted">16k: ${cell.grade_16k.toFixed(1)}${cell.n_replaced_32k ? ` · ${cell.n_replaced_32k} próbek przeliczonych do 32k` : ""}</span>` : ""}
+          ${cell.grade_16k != null && Math.abs(cell.grade_16k - (cell.grade ?? 0)) >= 0.005 ? `<span class="muted">${BL}: ${cell.grade_16k.toFixed(1)}${cell.n_replaced_32k ? ` · ${cfg.replacedTxt(cell.n_replaced_32k)}` : ""}</span>` : ""}
           ${cell.grade_median != null ? `<span class="muted">mediana ${cell.grade_median} · ≥8: ${Math.round(100 * (cell.grade_pass_rate || 0))}%</span>` : ""}
           ${cell.median_decode_tps ? `<span class="muted">${cell.median_decode_tps.toFixed(1)} t/s med.</span>` : ""}
           ${cell.median_predicted_n ? `<span class="muted">${cell.median_predicted_n} tok wygen. (med.)</span>` : ""}
@@ -301,7 +288,7 @@
           <span class="muted">${cell.n_samples} sample(s)</span>
         </div>
         ${cell.note ? `<div class="drawer-grade-note"><strong>nota oceniającego:</strong> ${escapeHtml(cell.note)}</div>` : ""}
-        ${cell.samples.map(sampleBlock).join("")}
+        ${cell.samples.map(x => sampleBlock(x, BL)).join("")}
       `;
 
       drawer.classList.add("open");
@@ -355,7 +342,7 @@
             <tr style="text-align:left; color:var(--fg-3); font-size:11px; text-transform:uppercase">
               <th style="padding:6px 8px">prompt</th>
               <th style="padding:6px 8px; text-align:center">ocena</th>
-              <th style="padding:6px 8px; text-align:center">16k</th>
+              <th style="padding:6px 8px; text-align:center">${BL}</th>
               <th style="padding:6px 8px; text-align:right">tok/s</th>
               <th style="padding:6px 8px; text-align:right">tokenów</th>
               <th style="padding:6px 8px; text-align:center">trunc</th>
@@ -419,6 +406,7 @@
       const sortedData = { leaderboard: sorted, matrix: data.matrix };
       renderLeaderboard(document.getElementById("lb-container"), sorted, modelMeta, {
         onClickModel: openModelDrawer,
+        baseLabel: BL, newLabel: cfg.newLabel, replacedTxt: cfg.replacedTxt,
         onSortClick: setSort,
         currentSort: state.sortBy,
         currentDir: state.sortDir,
@@ -435,5 +423,51 @@
     }
 
     renderAll();
-  };
+  }
+
+  window.renderEtap5 = root => renderEtapView(root, {
+    dataKey: "etap5", pfKey: "e5PF", stages: ["no_thinking", "with_thinking", "all"], newLabel: "32k",
+    replacedTxt: n => `${n} próbek przeliczonych do 32k`,
+    intro: (e4, prompts) => html`
+      <h1 class="section-title">Etap 5 — RTX 3090 · limit 32k</h1>
+      <p class="section-sub">
+        <strong>Hardware:</strong> RTX 3090 24 GB · llama-server 2.64 natywnie, zamrożony layout/ctx per model (bez <code>--fit</code>), KV f16.
+        <strong>Prompty:</strong> nowy zestaw ${prompts.length} promptów (8 z Etapu 4 + 12 nowych z ocenami maszynowymi), max_tokens 16000,
+        <strong>dogrywka do 32000</strong> (2026-11-08…11): każdy test ucięty na 16k (351 próbek) przeliczony do 32k — dogenerowanie od zapisanych 16k
+        (prefiks zweryfikowany tokenizerem) albo od zera; ocena tych próbek (paczki 8–10) zastępuje ocenę z 16k. Bez dogrywki: Nanbeige i <code>longctx_qa_hard</code>.
+        Kolumna <strong>Δ 16k</strong> i przerywana kreska na pasku = wynik przy limicie 16k; próbki z dogrywki mają znacznik <span class="tag">32k</span> i ocenę z 16k obok.
+        <strong>Zakres:</strong> ${e4.no_thinking.leaderboard.length} wpisów no_thinking,
+        ${e4.with_thinking.leaderboard.length} with_thinking × 5 sampli; sampler producenta.
+        Muse-Glimmer nie ma wyłącznika thinking — <span class="mono">@low</span> to <code>reasoning_strength=low</code> (WT).
+        Nanbeige NT bez longctx (19 promptów), Olmo-3-Think N=3.
+        <strong>Oceny (2026-11-04):</strong> ślepa ocena Sonnet 5.5 wg <code>eval_etap5/benchmark_criteria_v3.md</code> v3.1
+        + sprawdzenia maszynowe (pytest z mutantami, PostgreSQL 16, javac doclint, testy Java, liczenie słów, longctx);
+        ocena komórki = <strong>średnia próbek</strong>. Kontrole (gemma-4-12b NT, gemma-4-e4b WT) w każdej z 7 paczek.
+        <strong>Strata (paczka 11, 2026-11-11):</strong> Qwen3.8-Flash-Next na silniku <strong>Strata v0.2.13.1 / engine 0.1.59</strong>, pełny przebieg od nowa przy max_tokens 32000 i zegarach jak llama (mem P3, core ≤1000)
+        (wpisy <span class="mono">strata/…</span>: IQ2_XS, Swift 1.5, Coder IQ1_M; low-RAM, KV int8, MTP) — WT na <code>reasoning_effort=medium</code>, Swift na domyślnym.
+        Δ 16k dla Straty = różnica względem starego przebiegu 0.1.56 (P2, 16k, paczka 7) — w granicach szumu; Strata <strong>nie jest powtarzalna</strong> przy stałym seedzie (test 2026-11-11).
+        <strong>all</strong> łączy NT i WT. Klik w nazwę modelu lub komórkę → szczegóły.
+      </p>
+    `,
+  });
+
+  window.renderEtap5B = root => renderEtapView(root, {
+    dataKey: "etap5b", pfKey: "e5bPF", stages: ["with_thinking"], newLabel: "budżet 16k",
+    replacedTxt: n => `${n} próbek zmienionych przez budżet`,
+    intro: (e4, prompts) => html`
+      <h1 class="section-title">Etap 5B — with_thinking z budżetem myślenia 16k</h1>
+      <p class="section-sub">
+        <strong>Co to jest:</strong> powtórka Etapu 5 (WT, ${prompts.length} promptów × 5 próbek, te same seedy, sampler, layout i warunki: mem P3, core ≤1000, sesja zablokowana)
+        z limitem myślenia <strong>16384 tokenów</strong> (2026-11-29…12-03). llama.cpp: per-request <code>reasoning_budget_tokens</code>; po wyczerpaniu budżetu wstawiane jest
+        zdanie zamykające Qwena („Considering the limited time by the user, I have to give the solution based on the thinking directly now.”) i model pisze odpowiedź; max_tokens 32000.
+        Budżet ogranicza tylko myślenie — sama odpowiedź może nadal dojść do limitu.
+        <strong>Próbki:</strong> gdy odpowiedź z budżetem jest identyczna jak w Etapie 5 (myślenie zmieściło się w budżecie), zostaje próbka i ocena z E5;
+        zmienione próbki mają znacznik <span class="tag">budżet 16k</span>, nową ocenę (ślepy Sonnet, kryteria v3.3, paczki 21–25, max 7 wpisów na plik + kontrole) i ocenę z E5 obok.
+        Kolumna <strong>Δ E5</strong> i przerywana kreska na pasku = wynik w Etapie 5 (limit 32k bez budżetu). Dryf oceniania na kotwicach (odpowiedzi E5 ocenione ponownie): −0.02 / +0.03.
+        <strong>Strata</strong> (Flash-Next, Swift 1.5, Coder): pełna powtórka (niepowtarzalna przy stałym seedzie), tekst zamykający podmieniony na zdanie Qwena; różnice ±0.3 to szum.
+        <strong>Ternary Bonsai 27B</strong> (PrismML, v1 / v2 / v2.5, wagi trójkowe g128): nowe wpisy, tylko przebieg z budżetem (stock llama.cpp b12651), bez kolumny Δ.
+        Klik w nazwę modelu lub komórkę → szczegóły.
+      </p>
+    `,
+  });
 })();

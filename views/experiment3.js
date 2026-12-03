@@ -149,7 +149,7 @@
     }
 
     root.innerHTML = html`
-      <h1 class="section-title">Experiment 3 — wyniki</h1>
+      <h1 class="section-title">Etap 3 — wyniki</h1>
       <p class="section-sub">
         <strong>Hardware:</strong> RTX 3060 12 GB · llama-server natywnie (bez LM Studio SDK).
         <strong>Zakres:</strong> ${e3.no_thinking.leaderboard.length} modeli w no_thinking,
@@ -325,7 +325,7 @@
 
       const runtimeBlock = `
         <div class="drawer-grade-note" style="border-left-color: var(--accent)">
-          <div style="font-weight:600; margin-bottom: 6px">Runtime config (Experiment 3)</div>
+          <div style="font-weight:600; margin-bottom: 6px">Runtime config (Etap 3)</div>
           <div style="display:grid; grid-template-columns: 160px 1fr; gap: 4px var(--space-3); font-size:12px">
             ${diskModel ? `<div class="muted">plik na dysku</div><div><span class="mono">${escapeHtml(diskModel.display_name)}</span> · <span class="muted">${escapeHtml(diskModel.quant)}</span></div>` : ""}
             ${diskModel ? `<div class="muted">params</div><div><span class="mono">${escapeHtml(diskModel.params_str || "?")}</span> · <span class="muted">arch ${escapeHtml(diskModel.arch)}</span></div>` : ""}

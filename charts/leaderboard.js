@@ -64,7 +64,7 @@
     // The bar-area title "ocena" doubles as a sort header for avg_grade.
     const cols = [
       { label: "avg",     key: "avg_grade" },
-      ...(has16 ? [{ label: "Δ 16k", key: "delta_16k" }] : []),
+      ...(has16 ? [{ label: `Δ ${opts.baseLabel || "16k"}`, key: "delta_16k" }] : []),
       { label: "tok/s",   key: "median_decode_tps" },
       { label: "tokenów", key: "median_predicted_n" },
       { label: "wall s",  key: "median_wall_seconds" },
@@ -125,8 +125,8 @@
         const x16 = PAD_LEFT + row.avg_grade_16k * SCALE;  // where the entry stood at 16k
         el("line", { x1: x16, x2: x16, y1: y + 2, y2: y + ROW - 2, stroke: "#e6e6e6", "stroke-width": 2,
                      "stroke-dasharray": "2 2", opacity: 0.9 }, g);
-        el("title", {}, g).textContent = `16k: ${row.avg_grade_16k.toFixed(2)} → 32k: ${row.avg_grade.toFixed(2)}` +
-          (row.n_replaced_32k ? ` (${row.n_replaced_32k} próbek przeliczonych do 32k)` : "");
+        el("title", {}, g).textContent = `${opts.baseLabel || "16k"}: ${row.avg_grade_16k.toFixed(2)} → ${opts.newLabel || "32k"}: ${row.avg_grade.toFixed(2)}` +
+          (row.n_replaced_32k ? ` (${opts.replacedTxt ? opts.replacedTxt(row.n_replaced_32k) : row.n_replaced_32k + " próbek przeliczonych do 32k"})` : "");
       }
       if (row.trunc_count > 0) {
         const tx = PAD_LEFT + Math.max(2, row.avg_grade * SCALE) - 18;
