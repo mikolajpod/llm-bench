@@ -1,0 +1,2 @@
+window.DATA_DETAIL = window.DATA_DETAIL || {};
+window.DATA_DETAIL["details/efb59c0e3c11c78d.js"] = [{"content":"Chód poprawia kondycję fizyczną każdego dnia.\nRuch ten zmniejsza stres i poprawia nastrój.\nSpacer jest tanią formą aktywności dla wszystkich.","reasoning":""},{"content":"Chód poprawia kondycję serca.\nRuch ten wzmacnia mięśnie nóg.\nSpacer odpręża umysł i ciało.","reasoning":""},{"content":"Chód poprawia kondycję.\nRuch zmniejsza stres.\nSpacer wzmacnia serce.","reasoning":""}];

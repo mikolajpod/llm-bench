@@ -1,0 +1,2 @@
+window.DATA_DETAIL = window.DATA_DETAIL || {};
+window.DATA_DETAIL["details/c1d935cc3ec19ce3.js"] = [{"content":"Chód poprawia kondycję.\nTo wspiera krążenie.\nDaje siłę oraz ruch.","reasoning":""},{"content":"Chód poprawia kondycję.\nTo wzmacnia nogi.\nTo ukoi umysł.","reasoning":""},{"content":"Chód da siłę.\nDobra kondycja trwa.\nTo prosty ruch.","reasoning":""},{"content":"Chód da moc.\nTo hartuje krew.\nDaj nogom ruch.","reasoning":""},{"content":"Marsz wzmacnia krew.\nDziała on na kondycję.\nTo prosty sposób na ruch.","reasoning":""}];

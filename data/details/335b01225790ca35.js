@@ -1,0 +1,2 @@
+window.DATA_DETAIL = window.DATA_DETAIL || {};
+window.DATA_DETAIL["details/335b01225790ca35.js"] = [{"content":"Kraków to historyczny miasto w Polsce, stolicą Wielkopolski, z bogatą tradycją i pięknymi zabytkami.","reasoning":""},{"content":"Kraków to historyczny miasto w Polsce, stolicą województwa podkarpackiego, znane z średniowiecznej zabytkowej dzielnicy ratuszowej i wielkiego zamku.","reasoning":""},{"content":"Kraków to historyczny miasto w Polsce, stolicą Wielkopolski, z bogatą tradycją i pięknym rynkiem.","reasoning":""}];

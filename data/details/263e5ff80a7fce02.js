@@ -1,0 +1,2 @@
+window.DATA_DETAIL = window.DATA_DETAIL || {};
+window.DATA_DETAIL["details/263e5ff80a7fce02.js"] = [{"content":"Chodzenie to dobry ruch.  \nWzmacza serce i oddycha.  \nZdrowie rośnie przy każdej kroku.","reasoning":""},{"content":"Chodzenie to dobry ruch dla ciała.  \nWyspał się w powietrzu i czuje się dobrze.  \nZdrowie rośnie z każdym krokiem.","reasoning":""},{"content":"Chodzenie wzdłuż drogi podnosi nastrój.  \nPiesze poruszanie się rozluźnia mięśnie.  \nWędrówka w naturze uspokaja umysł.","reasoning":""}];

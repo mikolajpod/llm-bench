@@ -3,28 +3,30 @@
 // Sample content/reasoning live in data/<exp>/<nt|wt>_NN.js (split_details in build_app_data.py).
 // loadDetail injects that script once and merges the texts into the matrix cells in place.
 // Returns a Promise; resolves immediately when already merged (or the data was never split).
+// 2026-12-05: files are content-addressed (data/details/<sha>.js) and shared by views with the same answers, so the
+// script is loaded once per FILE (key = its path) and merged once per (view, stage, model).
 window.loadDetail = (function () {
-  const pending = {};
-  return function (data, stage, model) {
-    const rel = data.detail_index?.[stage]?.[model];
-    if (!rel) return Promise.resolve();
-    const key = `${data.detail_name}|${stage}|${model}`;
-    if (pending[key]) return pending[key];
-    return (pending[key] = new Promise((resolve, reject) => {
+  const files = {}, merged = {};
+  function loadFile(rel) {
+    if (files[rel]) return files[rel];
+    return (files[rel] = new Promise((resolve, reject) => {
       const el = document.createElement("script");
       el.src = "data/" + rel;
-      el.onload = () => {
-        const det = (window.DATA_DETAIL || {})[key] || {};
-        const row = data[stage]?.matrix?.[model] || {};
-        for (const [pid, arr] of Object.entries(det)) {
-          (row[pid]?.samples || []).forEach((s, i) => Object.assign(s, arr[i] || {}));
-        }
-        delete window.DATA_DETAIL[key];
-        resolve();
-      };
-      el.onerror = () => { delete pending[key]; reject(new Error("nie udało się wczytać " + rel)); };
+      el.onload = () => resolve((window.DATA_DETAIL || {})[rel] || {});
+      el.onerror = () => { delete files[rel]; reject(new Error("nie udało się wczytać " + rel)); };
       document.head.appendChild(el);
     }));
+  }
+  // index[stage][model] = {prompt_id: file} (one file per cell: identical cells of different views share it)
+  return function (data, stage, model) {
+    const idx = data.detail_index?.[stage]?.[model];
+    if (!idx) return Promise.resolve();
+    const key = `${data.detail_name}|${stage}|${model}`;
+    if (merged[key]) return merged[key];
+    const row = data[stage]?.matrix?.[model] || {};
+    return (merged[key] = Promise.all(Object.entries(idx).map(([pid, rel]) => loadFile(rel).then(arr => {
+      (row[pid]?.samples || []).forEach((s, i) => Object.assign(s, (arr || [])[i] || {}));
+    }))).catch(e => { delete merged[key]; throw e; }));
   };
 })();
 
@@ -54,8 +56,9 @@ window.APP_STATE = (function () {
     "models": () => window.renderModels(VIEW),
     "experiment3": () => window.renderExperiment3(VIEW),
     "etap4": () => window.renderEtap4(VIEW),
-    "etap5": () => window.renderEtap5(VIEW),
-    "etap5b": () => window.renderEtap5B(VIEW),
+    "etap5": () => window.renderEtap5C(VIEW),          // 2026-12-05: canonical view
+    "etap5lim": () => window.renderEtap5Limits(VIEW),  // old Etap 5 / 5B (limit comparison)
+    "etap5b": () => window.renderEtap5Limits(VIEW, "etap5b"),
     "quant": () => window.renderQuant(VIEW),
     "drafters": () => window.renderDrafters(VIEW),
     "kvq": () => window.renderKVQ(VIEW),

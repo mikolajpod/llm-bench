@@ -1,0 +1,2 @@
+window.DATA_DETAIL = window.DATA_DETAIL || {};
+window.DATA_DETAIL["details/ea3a579eadf4fdf1.js"] = [{"content":"Chód poprawia kondycję.\nTo wzmacnia nogi.\nDaje siłę oraz spokój.","reasoning":""},{"content":"Chód poprawia kondycję.\nTo wzmacnia nogi.\nDaje siłę oraz spokój.","reasoning":""},{"content":"Chód poprawia kondycję.\nTo wzmacnia nogi oraz kręgosłup.\nDaje on duży spokój.","reasoning":""}];

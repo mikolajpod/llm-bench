@@ -59,22 +59,55 @@
     const promptMeta = Object.fromEntries(prompts.map(p => [p.prompt_id, p]));
     const graded = e4.graded_stages || { no_thinking: true, with_thinking: true };
 
+    // 2026-12-05 canonical view: checkbox "z najlepszym drafterem" - per (stage, model) the best drafter's per-prompt
+    // speed factors (data.drafters, build_app_data._drafter_factors): sample wall / fw, decode tok/s * ft; the
+    // leaderboard is recomputed from the adjusted matrix (grades unchanged - drafters do not change the answers).
+    const DR = e4.drafters || null;
+    const allIds = new Set(prompts.map(p => p.prompt_id));
+    const drCache = {};
+    function draftedStage(st) {
+      if (drCache[st]) return drCache[st];
+      const src = e4[st], dmap = DR?.[st] || {}, matrix = {};
+      for (const [m, row] of Object.entries(src.matrix)) {
+        const d = dmap[m];
+        if (!d) { matrix[m] = row; continue; }
+        const nr = {};
+        for (const [pid, c] of Object.entries(row)) {
+          const fw = d.fw[pid], ft = d.ft[pid] ?? fw;
+          if (!fw) { nr[pid] = c; continue; }
+          nr[pid] = { ...c, median_decode_tps: c.median_decode_tps ? c.median_decode_tps * ft : c.median_decode_tps,
+            samples: (c.samples || []).map(x => ({ ...x,
+              wall_seconds: x.wall_seconds ? x.wall_seconds / fw : x.wall_seconds,
+              decode_tok_per_s: x.decode_tok_per_s ? x.decode_tok_per_s * ft : x.decode_tok_per_s })) };
+        }
+        matrix[m] = nr;
+      }
+      return (drCache[st] = { leaderboard: PromptFilter.filterLeaderboard({ leaderboard: src.leaderboard, matrix }, allIds),
+                              matrix });
+    }
+    function plainStage(st) { return state.dr && DR ? draftedStage(st) : e4[st]; }
     function syntheticAll() {
       const lb = [];
       const matrix = {};
       for (const st of ["no_thinking", "with_thinking"]) {
         const tag = st === "no_thinking" ? "NT" : "WT";
-        for (const row of (e4[st]?.leaderboard || [])) {
+        const sd = plainStage(st);
+        if (!sd) continue;
+        for (const row of (sd.leaderboard || [])) {
           const k = `${row.model}@${tag}`;
           lb.push({ ...row, model: k });
-          matrix[k] = e4[st].matrix[row.model];
+          matrix[k] = sd.matrix[row.model];
         }
       }
       lb.sort((a, b) => b.avg_grade - a.avg_grade);
       return { leaderboard: lb, matrix };
     }
-    const allStage = syntheticAll();
-    function getStageData(s) { return s === "all" ? allStage : e4[s]; }
+    const allCache = {};
+    function getStageData(s) {
+      if (s !== "all") return plainStage(s);
+      const k = state.dr && DR ? "dr" : "plain";
+      return allCache[k] || (allCache[k] = syntheticAll());
+    }
 
     function decomposeKey(k) {
       const m = k.match(/^(.+)@(NT|WT)$/);
@@ -95,6 +128,20 @@
       },
     });
 
+    // label suffix " · MTP2" for entries shown with their drafter (* = WT speed-up taken from the 32k run: the budget
+    // re-run of that drafter is not measured yet)
+    const viewMeta = new Proxy(modelMeta, {
+      get(target, key) {
+        const m = target[key];
+        if (!m || !state.dr || !DR || typeof key !== "string") return m;
+        let model = key, st = state.stage;
+        const dk = decomposeKey(key);
+        if (st === "all" && dk) { model = dk.model; st = dk.stage; }
+        const d = DR[st]?.[model];
+        return d ? { ...m, short_name: `${m.short_name} · ${d.label}${d.est.length ? "*" : ""}` } : m;
+      },
+    });
+
     const DEFAULT_DIR = {
       avg_grade: "desc", median_decode_tps: "desc",
       median_predicted_n: "desc", median_wall_seconds: "asc",
@@ -102,7 +149,7 @@
     const stage0 = APP_STATE.get("stage", "no_thinking");
     const state = { stage: cfg.stages.includes(stage0) ? stage0 : cfg.stages[0], sortBy: "avg_grade", sortDir: "desc",
                     vbX: APP_STATE.get("vbX", "mean_wall_seconds"), vbZoom: APP_STATE.get("vbZoom", false),
-                    pf: APP_STATE.get(cfg.pfKey, "all") };
+                    pf: APP_STATE.get(cfg.pfKey, "all"), dr: !!(cfg.drKey && APP_STATE.get(cfg.drKey, false)) };
     // Verbosity axis: wall = what you wait (engine speed × answer length + prefill); tokens = length alone.
     const VB = {
       mean_wall_seconds: {
@@ -196,7 +243,12 @@
         ${cfg.stages.includes("all") ? `<button data-stage="all">all${graded.with_thinking ? "" : " ⏳"}</button>` : ""}
       </div>
       <div class="pf-wrap" id="e5-pf"></div>
+      ${DR ? `<label class="dr-check" title="czasy, tok/s i front Pareto z najlepszym drafterem danego modelu (oceny bez zmian)">
+        <input type="checkbox" id="e5-dr"${state.dr ? " checked" : ""}> z najlepszym drafterem</label>` : ""}
     `;
+    if (DR) document.getElementById("e5-dr").addEventListener("change", ev => {
+      state.dr = ev.target.checked; APP_STATE.set(cfg.drKey, state.dr); renderAll();
+    });
     // 2026-11-17: shared prompt filter (charts/promptfilter.js) — recomputes leaderboard + scatter over a subset
     PromptFilter.select(document.getElementById("e5-pf"), prompts, state.pf, v => {
       state.pf = v; APP_STATE.set(cfg.pfKey, v); renderAll();
@@ -404,7 +456,7 @@
       document.getElementById("lb-sub").textContent =
         `${sorted.length} modeli · sort: ${sortLabel}` + (state.pf === "all" ? "" : ` · prompty: ${PromptFilter.label(prompts, state.pf)}`);
       const sortedData = { leaderboard: sorted, matrix: data.matrix };
-      renderLeaderboard(document.getElementById("lb-container"), sorted, modelMeta, {
+      renderLeaderboard(document.getElementById("lb-container"), sorted, viewMeta, {
         onClickModel: openModelDrawer,
         baseLabel: BL, newLabel: cfg.newLabel, replacedTxt: cfg.replacedTxt,
         onSortClick: setSort,
@@ -412,14 +464,15 @@
         currentDir: state.sortDir,
       });
       const vb = VB[state.vbX];
-      document.getElementById("vb-sub").textContent = vb.sub + (state.pf === "all" ? "" : ` · prompty: ${PromptFilter.label(prompts, state.pf)}`);
-      renderScatter(document.getElementById("vb-container"), sorted, modelMeta, {
+      document.getElementById("vb-sub").textContent = vb.sub + (state.pf === "all" ? "" : ` · prompty: ${PromptFilter.label(prompts, state.pf)}`) +
+        (state.dr && DR ? " · z najlepszym drafterem (* = przyspieszenie zmierzone przy 32k bez limitu myślenia)" : "");
+      renderScatter(document.getElementById("vb-container"), sorted, viewMeta, {
         onClickModel: openModelDrawer, xKey: state.vbX, xLabel: vb.label, xFmt: vb.fmt,
         xLog: true, frontier: vb.frontier || "low", tooltipExtra: vb.extra,
         hScale: state.vbZoom ? 2 : 1,
       });
-      renderHeatmap(document.getElementById("hm-container"), sortedData, modelMeta, prompts, { onClick: openCellDrawer });
-      renderTruncHeatmap(document.getElementById("tr-container"), sortedData, modelMeta, prompts, { onClick: openCellDrawer });
+      renderHeatmap(document.getElementById("hm-container"), sortedData, viewMeta, prompts, { onClick: openCellDrawer });
+      renderTruncHeatmap(document.getElementById("tr-container"), sortedData, viewMeta, prompts, { onClick: openCellDrawer });
     }
 
     renderAll();
@@ -429,7 +482,7 @@
     dataKey: "etap5", pfKey: "e5PF", stages: ["no_thinking", "with_thinking", "all"], newLabel: "32k",
     replacedTxt: n => `${n} próbek przeliczonych do 32k`,
     intro: (e4, prompts) => html`
-      <h1 class="section-title">Etap 5 — RTX 3090 · limit 32k</h1>
+      <h1 class="section-title">E5 limity — 16k vs 32k (Etap 5)</h1>
       <p class="section-sub">
         <strong>Hardware:</strong> RTX 3090 24 GB · llama-server 2.64 natywnie, zamrożony layout/ctx per model (bez <code>--fit</code>), KV f16.
         <strong>Prompty:</strong> nowy zestaw ${prompts.length} promptów (8 z Etapu 4 + 12 nowych z ocenami maszynowymi), max_tokens 16000,
@@ -455,7 +508,7 @@
     dataKey: "etap5b", pfKey: "e5bPF", stages: ["with_thinking"], newLabel: "budżet 16k",
     replacedTxt: n => `${n} próbek zmienionych przez budżet`,
     intro: (e4, prompts) => html`
-      <h1 class="section-title">Etap 5B — with_thinking z budżetem myślenia 16k</h1>
+      <h1 class="section-title">E5 limity — 32k vs limit myślenia 16k (Etap 5B)</h1>
       <p class="section-sub">
         <strong>Co to jest:</strong> powtórka Etapu 5 (WT, ${prompts.length} promptów × 5 próbek, te same seedy, sampler, layout i warunki: mem P3, core ≤1000, sesja zablokowana)
         z limitem myślenia <strong>16384 tokenów</strong> (2026-11-29…12-03). llama.cpp: per-request <code>reasoning_budget_tokens</code>; po wyczerpaniu budżetu wstawiane jest
@@ -470,4 +523,46 @@
       </p>
     `,
   });
+  // 2026-12-05 (user): the CANONICAL Etap 5 - one configuration per model (NT: 32k; WT: 32k + thinking budget 16k),
+  // speeds without drafters, checkbox = best drafter per model. The limit comparison = tab "E5 limity" below.
+  window.renderEtap5C = root => renderEtapView(root, {
+    dataKey: "etap5c", pfKey: "e5cPF", drKey: "e5cDraft", stages: ["no_thinking", "with_thinking", "all"],
+    newLabel: "", replacedTxt: n => "",
+    intro: (e4, prompts) => html`
+      <h1 class="section-title">Etap 5 — RTX 3090 · konfiguracja kanoniczna</h1>
+      <p class="section-sub">
+        <strong>Jedna konfiguracja na model:</strong> no_thinking = <code>max_tokens 32000</code>;
+        with_thinking = <code>max_tokens 32000</code> + <strong>limit myślenia 16384</strong> (po wyczerpaniu wstawiane zdanie zamykające Qwena, model pisze odpowiedź).
+        Porównanie limitów (16k / 32k / bez limitu myślenia) jest w zakładce <a href="#/etap5lim">E5 limity</a>.
+        <strong>Sprzęt i warunki:</strong> RTX 3090 24 GB, zamrożony layout/ctx per model, KV f16, pamięć P3 + rdzeń ≤1000 MHz, sesja zablokowana, monitor wyłączony;
+        ${prompts.length} promptów × 5 próbek (seedy 43–47), sampler producenta.
+        <strong>Oceny:</strong> ślepy Sonnet wg <code>eval_etap5/benchmark_criteria_v3.md</code> + sprawdzenia maszynowe; ocena komórki = średnia próbek; kotwice i kontrole w każdej paczce.
+        <strong>Prędkość zawsze bez dekodowania spekulatywnego.</strong> Strata (wpisy <span class="mono">strata/…</span>) biegła z MTP / DSpark — jej czasy to szacunek bez draftu
+        z osobnego pomiaru (2026-12-04/05, walidacja ≤2.4% na łącznym czasie). Szybszy silnik (Strata ~1.6× llama.cpp na tych samych wagach) jest traktowany jako uczciwa przewaga.
+        <strong>Checkbox „z najlepszym drafterem”</strong> (u góry): dla modeli z drafterem (MTP / DFlash / DSpark) czasy i tok/s z najszybszym z nich — mnożnik per prompt z pomiaru seed 43
+        (Strata: te same odpowiedzi), oceny bez zmian. Nazwa dostaje dopisek drafteru; <strong>*</strong> = przyspieszenie zmierzone przy 32k bez limitu myślenia (pomiar z limitem jeszcze nie gotowy).
+        Szczegóły drafterów: zakładka <a href="#/drafters">Drafters</a>.
+        <strong>all</strong> łączy NT i WT. Klik w nazwę modelu lub komórkę → szczegóły.
+      </p>
+    `,
+  });
+
+  // "E5 limity": the old Etap 5 (16k vs 32k) and Etap 5B (32k vs thinking budget 16k) views behind one switch
+  window.renderEtap5Limits = (root, which) => {
+    const cur = which || APP_STATE.get("e5limWhich", "etap5");
+    root.innerHTML = `
+      <div class="stage-switch" id="lim-switch" style="margin: var(--space-3) 0">
+        <button data-w="etap5">16k vs 32k (Etap 5)</button>
+        <button data-w="etap5b">32k vs limit myślenia 16k (Etap 5B)</button>
+      </div>
+      <p class="muted" style="margin:0 0 var(--space-3)">Archiwum porównania limitów, stan na 2026-12-05 — nowe modele trafiają tylko do kanonicznego <a href="#/etap5">Etapu 5</a>.</p>
+      <div id="lim-view"></div>`;
+    const sw = document.getElementById("lim-switch");
+    for (const b of sw.querySelectorAll("button")) {
+      b.classList.toggle("active", b.dataset.w === cur);
+      b.addEventListener("click", () => { APP_STATE.set("e5limWhich", b.dataset.w); window.renderEtap5Limits(root, b.dataset.w); });
+    }
+    const v = document.getElementById("lim-view");
+    (cur === "etap5b" ? window.renderEtap5B : window.renderEtap5)(v);
+  };
 })();

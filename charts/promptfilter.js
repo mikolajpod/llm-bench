@@ -91,7 +91,7 @@
       const r = {
         model: row.model, avg_grade: Math.round(avg * 100) / 100, n_prompts_graded: g.length,
         trunc_count: tr, total_samples: tot, trunc_rate: tot ? tr / tot : 0,
-        median_decode_tps: med(tps), median_predicted_n: med(pn), median_wall_seconds: med(wall),
+        median_decode_tps: med(tps), median_predicted_n: pn.length ? Math.round(med(pn)) : null, median_wall_seconds: med(wall),
         mean_wall_seconds: wall.length ? wall.reduce((a, b) => a + b, 0) / wall.length : null,
         mean_predicted_n: pn.length ? Math.round(pn.reduce((a, b) => a + b, 0) / pn.length) : null,
       };
