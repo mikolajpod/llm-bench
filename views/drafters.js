@@ -283,8 +283,8 @@
         const b = B[v.model];
         const s = aggSpec(v, ids, b);
         if (!s) continue;
-        const lbl = `${short(v.model)} · ${NAME[v.method]}${v.n}`;
-        const p = { ...s, model: v.model, method: v.method, label: `${NAME[v.method]}${v.n}`, base: b,
+        const lbl = `${short(v.model)} · ${NAME[v.method]}${v.n ?? ""}`;
+        const p = { ...s, model: v.model, method: v.method, label: `${NAME[v.method]}${v.n ?? ""}`, base: b,
           tip: () => `${lbl} · ocena ${s.grade.toFixed(2)} (Etap 5) · ${fmtS(s.wall)}/odp. (bez: ${fmtS(b.wall)}) · ` +
                      `${s.tps.toFixed(1)} t/s ×${s.speed.toFixed(2)}` + (s.acc != null ? ` · akceptacja ${Math.round(100 * s.acc)}%` : "") +
                      (s.j ? ` · ${fmtJ(s.j)}/odp.` + (b.j ? ` (bez: ${fmtJ(b.j)})` : "") : "") };
@@ -308,7 +308,7 @@
             <th style="text-align:right">J/token bez → z</th><th style="text-align:right">J/odp. bez → z</th></tr></thead>
           <tbody>${rows.map(({ v, s, b }) => `
             <tr><td>${esc(short(v.model))}${D.notes && v.model.includes("qwen3.5-9b") ? ` <span class="muted" title="${esc(D.notes["qwen3.5-9b"])}">*</span>` : ""}</td>
-              <td><span style="color:${COL[v.method]}">●</span> ${NAME[v.method]} n${v.n}</td>
+              <td><span style="color:${COL[v.method]}">●</span> ${NAME[v.method]}${v.n != null ? " n" + v.n : ""}</td>
               <td style="text-align:right">${s.grade.toFixed(2)}</td>
               <td style="text-align:right">${b.tps.toFixed(1)} → ${s.tps.toFixed(1)}</td>
               <td style="text-align:right; font-weight:600; ${cls(s.speed)}">${fx(s.speed)}</td>
