@@ -59,6 +59,7 @@
     const kvTokTitle = kvCapped
       ? `Sliding window (okno ${m.sliding_window} tok): wzrost początkowy ${m.kv_per_token_q8_human}/tok spada do ~${m.kv_per_token_eff_q8_human}/tok przy ctx natywnym, bo warstwy sliding przestają rosnąć po zapełnieniu okna. Dlatego ctx × KV/token ≠ KV @ ctx natywny.`
       : `Bajty KV cache na token (Q8), suma po warstwach attention. Dla modeli dense: KV @ ctx = ctx × KV/token.`;
+    const kvTokTitleFull = m.kv_note ? `${m.kv_note} ${kvTokTitle}` : kvTokTitle;
     const kvCtxTitle = kvCapped
       ? `Realne KV przy ctx natywnym z uwzględnieniem capów sliding-window — NIE ctx × KV/token.`
       : `KV cache przy ctx natywnym (= ctx × KV/token dla modeli bez sliding window).`;
@@ -85,7 +86,7 @@
           ${moeBlock}
           <div class="card-stat"><span class="k">ctx natywny</span><span class="v">${fmtCtx(m.ctx_native)}</span></div>
           <div class="card-stat"><span class="k">embedding</span><span class="v">${m.embedding_length ?? "—"}</span></div>
-          <div class="card-stat"><span class="k">${kvTokLabel}</span><span class="v" title="${kvTokTitle}">${kvTokVal}</span></div>
+          <div class="card-stat"><span class="k">${kvTokLabel}</span><span class="v" title="${kvTokTitleFull}">${kvTokVal}${m.kv_note ? " *" : ""}</span></div>
           <div class="card-stat"><span class="k">KV @ ctx natywny</span><span class="v" title="${kvCtxTitle}">${m.kv_at_ctx_native_q8_human || "—"}</span></div>
           ${m.storage ? `<div class="card-stat"><span class="k">dysk</span><span class="v" title="${STORAGE_TITLES[m.storage] || ""}">${m.storage}</span></div>` : ""}
         </div>

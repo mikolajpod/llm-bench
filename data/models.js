@@ -36,6 +36,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "96.0 B",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -82,6 +83,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -128,6 +130,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -174,6 +177,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -220,6 +224,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -266,6 +271,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -317,6 +323,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -368,6 +375,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 512,
     "kv_per_token_eff_q8_human": "18.0 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -417,6 +425,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -470,6 +479,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 513,
     "kv_per_token_eff_q8_human": "14.1 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -519,6 +529,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -576,6 +587,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "6.8 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -633,6 +645,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "160.0 B",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -679,6 +692,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -728,6 +742,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -777,6 +792,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -826,6 +842,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -883,6 +900,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -936,6 +954,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "1.0 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -982,6 +1001,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1035,6 +1055,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "1.0 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1081,6 +1102,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1125,6 +1147,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "2.0 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1171,6 +1194,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1220,6 +1244,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "2.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1266,6 +1291,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "41.6 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1315,6 +1341,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "4.2 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1361,6 +1388,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "4.2 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1407,6 +1435,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 512,
     "kv_per_token_eff_q8_human": "14.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "PLE"
     ],
@@ -1458,6 +1487,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 512,
     "kv_per_token_eff_q8_human": "2.0 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1504,6 +1534,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1557,6 +1588,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "38.0 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1606,6 +1638,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "38.0 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1655,6 +1688,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -1712,6 +1746,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -1763,6 +1798,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -1814,6 +1850,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -1860,6 +1897,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -1908,13 +1946,14 @@ window.DATA.models = [
     "ctx_native": 1048576,
     "n_experts": 256,
     "n_active_experts": 8,
-    "kv_per_token_q8_bytes": 11264,
-    "kv_per_token_q8_human": "11.0 KiB",
-    "kv_at_ctx_native_q8_bytes": 11811160064,
-    "kv_at_ctx_native_q8_human": "11.0 GiB",
+    "kv_per_token_q8_bytes": 12800,
+    "kv_per_token_q8_human": "12.5 KiB",
+    "kv_at_ctx_native_q8_bytes": 13421772800,
+    "kv_at_ctx_native_q8_human": "12.5 GiB",
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": "Zmierzone (log llama-server 2.86.1, ctx 46080, f16): 25.0 KiB/tok = K+V 20 KiB (10 warstw QSA) + klucze indeksera 5 KiB; na karcie Q8 = połowa. Stan rekurencyjny (DeltaNet) stały: 63 MiB na slot.",
     "quirk_tags": [
       "engram",
       "MTP"
@@ -1980,13 +2019,14 @@ window.DATA.models = [
     "ctx_native": 1048576,
     "n_experts": 256,
     "n_active_experts": 8,
-    "kv_per_token_q8_bytes": 11264,
-    "kv_per_token_q8_human": "11.0 KiB",
-    "kv_at_ctx_native_q8_bytes": 11811160064,
-    "kv_at_ctx_native_q8_human": "11.0 GiB",
+    "kv_per_token_q8_bytes": 12800,
+    "kv_per_token_q8_human": "12.5 KiB",
+    "kv_at_ctx_native_q8_bytes": 13421772800,
+    "kv_at_ctx_native_q8_human": "12.5 GiB",
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": "Zmierzone (log llama-server 2.86.1, ctx 46080, f16): 25.0 KiB/tok = K+V 20 KiB (10 warstw QSA) + klucze indeksera 5 KiB; na karcie Q8 = połowa. Stan rekurencyjny (DeltaNet) stały: 63 MiB na slot.",
     "quirk_tags": [
       "engram",
       "MTP"
@@ -2061,6 +2101,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "80.0 B",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2107,6 +2148,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2153,6 +2195,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "2.2 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2199,6 +2242,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "2.2 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2245,6 +2289,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2291,6 +2336,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2337,6 +2383,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -2381,6 +2428,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
@@ -2430,6 +2478,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "20.0 B",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2476,6 +2525,7 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
+    "kv_note": null,
     "quirk_tags": [
       "MTP"
     ],
@@ -2527,6 +2577,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 512,
     "kv_per_token_eff_q8_human": "5.0 B",
+    "kv_note": null,
     "quirk_tags": [
       "drafter"
     ],
@@ -2573,6 +2624,7 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.0 KiB",
+    "kv_note": null,
     "quirk_tags": [],
     "kind": "model",
     "shard": null,
