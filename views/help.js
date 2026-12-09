@@ -91,9 +91,13 @@
         <section class="panel">
           <h2>Models view — co znaczą pola</h2>
           <p>
-            Models view skanuje <code>~\.lmstudio\models</code> rekurencyjnie po plikach GGUF
-            (pomijając <code>mmproj-*</code> — to CLIP/multimodal projectors, nie LLM-y).
-            Pokazuje wszystkie modele na dysku, nawet te jeszcze nieużyte w żadnym eksperymencie.
+            Models view skanuje <code>~\.lmstudio\models</code> (razem z folderami-junction do <code>D:\models</code>),
+            potem <code>D:\models</code> i pliki z rejestrów eksperymentów leżące gdzie indziej — rekurencyjnie po plikach GGUF
+            (pomijając <code>mmproj-*</code> — to CLIP/multimodal projectors, nie LLM-y — i pliki imatrix).
+            Pokazuje wszystkie modele na dysku, nawet te jeszcze nieużyte w żadnym eksperymencie, oraz
+            drafty do speculative decoding (tag <code>drafter</code>, filtr <code>typ</code>).
+            Model podzielony na kilka plików (<code>-00001-of-0000N</code>) to jedna karta; plik w trakcie
+            pobierania jest pomijany.
             Wszystkie metadane są wyciągnięte z plików GGUF; tu nie ma runtime configów
             (te są w widokach eksperymentów po kliknięciu w nazwę modelu).
           </p>
@@ -108,6 +112,10 @@
             <tr><td><code>embedding</code></td><td><code>&lt;arch&gt;.embedding_length</code> — wymiar d_model. Wpływa na size KV cache i FFN.</td></tr>
             <tr><td><code>KV/token @Q8</code></td><td>Ile bajtów zajmuje cache K+V dla jednego tokena, przy kwantyzacji KV cache do Q8. Wzór: <code>2 × n_attn_layers × n_kv_heads × head_dim × 1 B</code>. Mnożenie przez ctx daje całkowity rozmiar KV.</td></tr>
             <tr><td>tag <span class="tag" style="background:rgba(76,209,129,0.12); color:var(--good); border-color:rgba(76,209,129,0.4)">exp N</span></td><td>Model był używany w eksperymencie N. Brak tagu = leży na dysku, niezbenchowany.</td></tr>
+            <tr><td>tag <span class="tag quirk">MTP</span></td><td>Plik ma wbudowaną głowę Multi-Token Prediction (<code>&lt;arch&gt;.nextn_predict_layers</code> &gt; 0) — można jej użyć jako draftu (self-speculative decoding, zakładka Drafters).</td></tr>
+            <tr><td>tag <span class="tag quirk">drafter</span></td><td>Osobny plik-drafter (DFlash / DSpark / MTP assistant) — nie działa samodzielnie, ładowany obok modelu docelowego.</td></tr>
+            <tr><td>tag <span class="tag warn">zastąpiony → …</span></td><td>Plik zastąpiony w kanonicznym widoku Etapu 5 innym plikiem tego samego modelu (<code>eval_etap5/canonical_models.json</code>, pole <code>replaces</code>); jego wyniki zostają w zakładce E5 limity.</td></tr>
+            <tr><td><code>dysk</code> / <code>archiwum E:</code> / <code>offline</code></td><td>Gdzie leży plik: <code>C:</code>, <code>D: (junction)</code> = folder LM Studio przeniesiony na D: przez junction, <code>D:</code> = czytany bezpośrednio z <code>D:\models</code>. <em>archiwum E:</em> = przeniesiony na dysk zewnętrzny (<code>E:\llm_archive</code>), <em>offline</em> = skasowany; obie karty odtworzone z cache.</td></tr>
             <tr><td>detail "metadane"</td><td>Rozwijany panel z surowymi danymi: deklaracja GGUF (<code>general.size_label</code>), dokładna liczba parametrów jako integer, oraz pełna ścieżka pliku na dysku.</td></tr>
           </table>
         </section>

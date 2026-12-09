@@ -17,6 +17,7 @@ window.DATA.models = [
     "params_count": 526251520,
     "params_str": "526M",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 6,
     "n_attn_layers": 6,
     "attention_pattern": "sliding-mixed",
@@ -35,12 +36,18 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "96.0 B",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "Anbeeld/gemma4-26b-a4b-it-dflash-Q8_0",
+    "model_key": "Anbeeld/gemma-4-26B-A4B-it-DFlash-GGUF/gemma4-26b-a4b-it-dflash-Q8_0",
     "display_name": "Gemma 4 26B A4B It DFlash",
     "family": "Gemma",
     "family_color": "#4a8eff",
@@ -56,6 +63,7 @@ window.DATA.models = [
     "params_count": 429689088,
     "params_str": "430M",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "sliding-mixed",
@@ -74,12 +82,18 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "Anbeeld/gemma4-31b-it-dflash-Q4_K_M",
+    "model_key": "Anbeeld/gemma-4-31B-it-DFlash-GGUF/gemma4-31b-it-dflash-Q4_K_M",
     "display_name": "Gemma 4 31B It DFlash",
     "family": "Gemma",
     "family_color": "#4a8eff",
@@ -95,6 +109,7 @@ window.DATA.models = [
     "params_count": 1535967488,
     "params_str": "1.5B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "sliding-mixed",
@@ -113,13 +128,19 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "Anbeeld/gemma4-12B-it-DFlash-Q8_0",
-    "display_name": "Source",
+    "display_name": "gemma4-12B-it-DFlash",
     "family": "Gemma",
     "family_color": "#4a8eff",
     "owner_dir": "Anbeeld",
@@ -134,6 +155,7 @@ window.DATA.models = [
     "params_count": 727496960,
     "params_str": "727M",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "sliding-mixed",
@@ -152,9 +174,15 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "2.1 KiB",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "Anbeeld/Qwen3.8-27B-DSpark-Q8_0",
@@ -173,6 +201,7 @@ window.DATA.models = [
     "params_count": 1857358337,
     "params_str": "1.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "dense",
@@ -191,9 +220,15 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "bartowski/GrootTeam_Groot-19B-A3B-261023-Q4_K_L",
@@ -212,6 +247,7 @@ window.DATA.models = [
     "params_count": 18985723008,
     "params_str": "19B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 41,
     "n_attn_layers": 11,
     "attention_pattern": "hybrid-mamba",
@@ -230,14 +266,20 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
+    "quirk_tags": [
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "grootteam/groot-19b-a3b"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_K_M",
@@ -256,6 +298,7 @@ window.DATA.models = [
     "params_count": 32913266240,
     "params_str": "32.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 53,
     "n_attn_layers": 7,
     "attention_pattern": "hybrid-mamba",
@@ -274,14 +317,20 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
+    "quirk_tags": [
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "nvidia/nemotron-3.5-lightning-30b-a3b"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "bartowski/Spark-X2.6-4B-Q6_K",
@@ -300,6 +349,7 @@ window.DATA.models = [
     "params_count": 4112079360,
     "params_str": "4.1B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 36,
     "n_attn_layers": 36,
     "attention_pattern": "sliding-mixed",
@@ -319,13 +369,17 @@ window.DATA.models = [
     "sliding_window": 512,
     "kv_per_token_eff_q8_human": "18.0 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "xhtoken/spark-x2.6-4b"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "InternScience/Agents-A1-Q4_K_M",
@@ -344,6 +398,7 @@ window.DATA.models = [
     "params_count": 34660610688,
     "params_str": "34.7B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 40,
     "n_attn_layers": 10,
     "attention_pattern": "hybrid-mamba",
@@ -363,6 +418,9 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 4,
@@ -373,7 +431,8 @@ window.DATA.models = [
         "model_key": "InternScience/agents-a1"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/flint-Q4_K_M",
@@ -392,6 +451,7 @@ window.DATA.models = [
     "params_count": 39785287456,
     "params_str": "39.8B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 49,
     "n_attn_layers": 49,
     "attention_pattern": "sliding-mixed",
@@ -411,13 +471,17 @@ window.DATA.models = [
     "sliding_window": 513,
     "kv_per_token_eff_q8_human": "14.1 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "RecursiveSI/flint"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-26B-A4B-it-Q4_K_M",
@@ -436,6 +500,7 @@ window.DATA.models = [
     "params_count": 25233142046,
     "params_str": "25.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 30,
     "n_attn_layers": 30,
     "attention_pattern": "sliding-mixed",
@@ -455,6 +520,9 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 3,
@@ -469,7 +537,8 @@ window.DATA.models = [
         "model_key": "gemma-4-26b-a4b-it"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M",
@@ -488,6 +557,7 @@ window.DATA.models = [
     "params_count": 27854794240,
     "params_str": "27.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 52,
     "n_attn_layers": 52,
     "attention_pattern": "sliding-mixed",
@@ -507,6 +577,9 @@ window.DATA.models = [
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "6.8 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 4,
@@ -521,11 +594,12 @@ window.DATA.models = [
         "model_key": "meta-models/muse-glimmer-30b@low"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "meta-models/dflash-Muse-Glimmer-30B-Q4_K_M",
-    "display_name": "Hf_Museglimmer",
+    "model_key": "meta-models/Muse-Glimmer-30B-GGUF/dflash-Muse-Glimmer-30B-Q4_K_M",
+    "display_name": "Muse-Glimmer-30B",
     "family": "Other",
     "family_color": "#888",
     "owner_dir": "meta-models",
@@ -540,6 +614,7 @@ window.DATA.models = [
     "params_count": 2555985152,
     "params_str": "2.6B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "sliding-mixed",
@@ -558,13 +633,19 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "160.0 B",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "prism-ml/Ternary-Bonsai-2-27B-Q2_0",
-    "display_name": "Hf",
+    "display_name": "Ternary-Bonsai-2-27B-Q2_0",
     "family": "Other",
     "family_color": "#888",
     "owner_dir": "prism-ml",
@@ -579,6 +660,7 @@ window.DATA.models = [
     "params_count": 26895998464,
     "params_str": "26.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 64,
     "n_attn_layers": 16,
     "attention_pattern": "hybrid-mamba",
@@ -598,8 +680,17 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": true
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "prism-ml/ternary-bonsai-2-27b@q2_0"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "prism-ml/Ternary-Bonsai-2.5-27B-Q2_0",
@@ -618,6 +709,7 @@ window.DATA.models = [
     "params_count": 26895998464,
     "params_str": "26.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 64,
     "n_attn_layers": 16,
     "attention_pattern": "hybrid-mamba",
@@ -637,8 +729,17 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": true
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "prism-ml/ternary-bonsai-2.5-27b@q2_0"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "prism-ml/Ternary-Bonsai-27B-Q2_g64",
@@ -651,12 +752,13 @@ window.DATA.models = [
     "file_name": "Ternary-Bonsai-27B-Q2_g64.gguf",
     "file_size_bytes": 7585330240,
     "file_size_human": "7.1 GiB",
-    "quant": "?",
+    "quant": "Q2_g64",
     "arch": "qwen35",
     "size_label": "27B",
     "params_count": 26895998464,
     "params_str": "26.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 64,
     "n_attn_layers": 16,
     "attention_pattern": "hybrid-mamba",
@@ -676,8 +778,17 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": true
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "prism-ml/ternary-bonsai-27b@q2_g64"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-12b-it-Q6_K",
@@ -696,6 +807,7 @@ window.DATA.models = [
     "params_count": 11907350576,
     "params_str": "11.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 48,
     "n_attn_layers": 48,
     "attention_pattern": "sliding-mixed",
@@ -715,6 +827,9 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 3,
@@ -729,7 +844,8 @@ window.DATA.models = [
         "model_key": "unsloth/gemma-4-12b-it@q6_k"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-12b-it-UD-Q4_K_XL",
@@ -748,6 +864,7 @@ window.DATA.models = [
     "params_count": 11907350576,
     "params_str": "11.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 48,
     "n_attn_layers": 48,
     "attention_pattern": "sliding-mixed",
@@ -767,6 +884,9 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 3,
@@ -777,7 +897,54 @@ window.DATA.models = [
         "model_key": "unsloth/gemma-4-12b-it@q4_k_xl"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-12b-it-GGUF/mtp-gemma-4-12b-it-Q8_0",
+    "display_name": "mtp-gemma-4-12b-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-12b-it-GGUF\\mtp-gemma-4-12b-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-12b-it-Q8_0.gguf",
+    "file_size_bytes": 465109248,
+    "file_size_human": "443.6 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "423M",
+    "params_count": 422857220,
+    "params_str": "423M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 16,
+    "n_kv_heads": 8,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 13312,
+    "kv_per_token_q8_human": "13.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 281018368,
+    "kv_at_ctx_native_q8_human": "268.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "1.0 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-12B-it-qat-UD-Q4_K_XL",
@@ -796,6 +963,7 @@ window.DATA.models = [
     "params_count": 11907350576,
     "params_str": "11.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 48,
     "n_attn_layers": 48,
     "attention_pattern": "sliding-mixed",
@@ -815,6 +983,9 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "8.6 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 3,
@@ -825,7 +996,54 @@ window.DATA.models = [
         "model_key": "unsloth/gemma-4-12b-it-qat@q4_k_xl"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-12B-it-qat-GGUF/mtp-gemma-4-12B-it-Q8_0",
+    "display_name": "mtp-gemma-4-12B-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-12B-it-qat-GGUF\\mtp-gemma-4-12B-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-12B-it-Q8_0.gguf",
+    "file_size_bytes": 465127936,
+    "file_size_human": "443.6 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "423M",
+    "params_count": 422857220,
+    "params_str": "423M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 16,
+    "n_kv_heads": 8,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 13312,
+    "kv_per_token_q8_human": "13.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 281018368,
+    "kv_at_ctx_native_q8_human": "268.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "1.0 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-26B-A4B-it-UD-Q4_K_M",
@@ -844,6 +1062,7 @@ window.DATA.models = [
     "params_count": 25233142046,
     "params_str": "25.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 30,
     "n_attn_layers": 30,
     "attention_pattern": "sliding-mixed",
@@ -863,8 +1082,58 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-26B-A4B-it-GGUF/mtp-gemma-4-26B-A4B-it-Q8_0",
+    "display_name": "mtp-gemma-4-26B-A4B-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-26B-A4B-it-GGUF\\mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "file_size_bytes": 461766816,
+    "file_size_human": "440.4 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "A4B",
+    "params_count": 419711492,
+    "params_str": "420M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 16,
+    "n_kv_heads": 8,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 14336,
+    "kv_per_token_q8_human": "14.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 549453824,
+    "kv_at_ctx_native_q8_human": "524.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "2.0 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL",
@@ -883,6 +1152,7 @@ window.DATA.models = [
     "params_count": 25233142046,
     "params_str": "25.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 30,
     "n_attn_layers": 30,
     "attention_pattern": "sliding-mixed",
@@ -902,13 +1172,63 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "10.4 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "unsloth/gemma-4-26b-a4b-it-qat"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-26B-A4B-it-qat-GGUF/mtp-gemma-4-26B-A4B-it-Q8_0",
+    "display_name": "mtp-gemma-4-26B-A4B-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-26B-A4B-it-qat-GGUF\\mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-26B-A4B-it-Q8_0.gguf",
+    "file_size_bytes": 461785600,
+    "file_size_human": "440.4 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "A4B",
+    "params_count": 419711492,
+    "params_str": "420M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 16,
+    "n_kv_heads": 8,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 131072,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 14336,
+    "kv_per_token_q8_human": "14.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 281018368,
+    "kv_at_ctx_native_q8_human": "268.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "2.1 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-31B-it-qat-UD-Q4_K_XL",
@@ -927,6 +1247,7 @@ window.DATA.models = [
     "params_count": 30697345596,
     "params_str": "30.7B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 60,
     "n_attn_layers": 60,
     "attention_pattern": "sliding-mixed",
@@ -946,13 +1267,109 @@ window.DATA.models = [
     "sliding_window": 1024,
     "kv_per_token_eff_q8_human": "41.6 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "unsloth/gemma-4-31b-it-qat"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-31B-it-qat-GGUF/mtp-gemma-4-31B-it-Q4_0",
+    "display_name": "mtp-gemma-4-31B-it-Q4_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-31B-it-qat-GGUF\\mtp-gemma-4-31B-it-Q4_0.gguf",
+    "file_name": "mtp-gemma-4-31B-it-Q4_0.gguf",
+    "file_size_bytes": 279955968,
+    "file_size_human": "267.0 MiB",
+    "quant": "Q4_0",
+    "arch": "gemma4-assistant",
+    "size_label": "470M",
+    "params_count": 469518852,
+    "params_str": "470M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 16,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 131072,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 28672,
+    "kv_per_token_q8_human": "28.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 562036736,
+    "kv_at_ctx_native_q8_human": "536.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "4.2 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-31B-it-qat-GGUF/mtp-gemma-4-31B-it-Q8_0",
+    "display_name": "mtp-gemma-4-31B-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-31B-it-qat-GGUF\\mtp-gemma-4-31B-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-31B-it-Q8_0.gguf",
+    "file_size_bytes": 514705920,
+    "file_size_human": "490.9 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "470M",
+    "params_count": 469518852,
+    "params_str": "470M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 16,
+    "head_dim": 512,
+    "embedding_length": 1024,
+    "ctx_native": 131072,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 28672,
+    "kv_per_token_q8_human": "28.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 562036736,
+    "kv_at_ctx_native_q8_human": "536.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "4.2 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D: (junction)",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/gemma-4-E4B-it-Q6_K",
@@ -971,6 +1388,7 @@ window.DATA.models = [
     "params_count": 7518069290,
     "params_str": "7.5B",
     "params_source": "tensor_count",
+    "params_ple": 2818572288,
     "n_layers": 42,
     "n_attn_layers": 42,
     "attention_pattern": "sliding-mixed",
@@ -992,13 +1410,63 @@ window.DATA.models = [
     "quirk_tags": [
       "PLE"
     ],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "unsloth/gemma-4-e4b-it@q6_k"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/gemma-4-E4B-it-GGUF/mtp-gemma-4-E4B-it-Q8_0",
+    "display_name": "mtp-gemma-4-E4B-it-Q8_0",
+    "family": "Gemma",
+    "family_color": "#4a8eff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\gemma-4-E4B-it-GGUF\\mtp-gemma-4-E4B-it-Q8_0.gguf",
+    "file_name": "mtp-gemma-4-E4B-it-Q8_0.gguf",
+    "file_size_bytes": 98653248,
+    "file_size_human": "94.1 MiB",
+    "quant": "Q8_0",
+    "arch": "gemma4-assistant",
+    "size_label": "78M",
+    "params_count": 77993732,
+    "params_str": "78M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 4,
+    "n_attn_layers": 4,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 3 sliding",
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "head_dim": 512,
+    "embedding_length": 256,
+    "ctx_native": 131072,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 5120,
+    "kv_per_token_q8_human": "5.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 270008320,
+    "kv_at_ctx_native_q8_human": "257.5 MiB",
+    "kv_capped": true,
+    "sliding_window": 512,
+    "kv_per_token_eff_q8_human": "2.0 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/LFM2.5-24B-A2B-UD-Q4_K_XL",
@@ -1017,6 +1485,7 @@ window.DATA.models = [
     "params_count": 23971587712,
     "params_str": "24B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 40,
     "n_attn_layers": 10,
     "attention_pattern": "hybrid-mamba",
@@ -1036,6 +1505,9 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [
       {
         "experiment": 4,
@@ -1046,7 +1518,8 @@ window.DATA.models = [
         "model_key": "LFM2.5-24B-A2B"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Olmo-3-32B-Think-Q4_K_M",
@@ -1065,6 +1538,7 @@ window.DATA.models = [
     "params_count": 32233522176,
     "params_str": "32.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 64,
     "n_attn_layers": 64,
     "attention_pattern": "sliding-mixed",
@@ -1084,13 +1558,17 @@ window.DATA.models = [
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "38.0 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "allenai/olmo-3-32b-think"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Olmo-3.1-32B-Think-Q4_K_M",
@@ -1109,6 +1587,7 @@ window.DATA.models = [
     "params_count": 32233522176,
     "params_str": "32.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 64,
     "n_attn_layers": 64,
     "attention_pattern": "sliding-mixed",
@@ -1128,13 +1607,17 @@ window.DATA.models = [
     "sliding_window": 4096,
     "kv_per_token_eff_q8_human": "38.0 KiB",
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "allenai/olmo-3.1-32b-think"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL",
@@ -1153,6 +1636,7 @@ window.DATA.models = [
     "params_count": 30532122624,
     "params_str": "30.5B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 48,
     "n_attn_layers": 48,
     "attention_pattern": "dense",
@@ -1172,6 +1656,9 @@ window.DATA.models = [
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D: (junction)",
     "used_by_experiments": [
       {
         "experiment": 3,
@@ -1186,10 +1673,11 @@ window.DATA.models = [
         "model_key": "qwen3-coder-30b-a3b-instruct"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "unsloth/Qwen3.5-9B-Q6_K",
+    "model_key": "unsloth/Qwen3.5-9B-MTP-GGUF/Qwen3.5-9B-Q6_K",
     "display_name": "Qwen3.5-9B",
     "family": "Qwen 3.5",
     "family_color": "#9658e8",
@@ -1205,6 +1693,7 @@ window.DATA.models = [
     "params_count": 9197093888,
     "params_str": "9.2B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 33,
     "n_attn_layers": 9,
     "attention_pattern": "hybrid-mamba",
@@ -1226,11 +1715,20 @@ window.DATA.models = [
     "quirk_tags": [
       "MTP"
     ],
-    "used_by_experiments": [],
-    "on_disk": true
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen3.5-9b-mtpfile@q6_k"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "unsloth/Qwen3.6-35B-A3B-UD-Q4_K_S",
+    "model_key": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_S",
     "display_name": "Qwen3.6-35B-A3B",
     "family": "Qwen 3.6",
     "family_color": "#7b3fd8",
@@ -1246,6 +1744,7 @@ window.DATA.models = [
     "params_count": 35505251456,
     "params_str": "35.5B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 41,
     "n_attn_layers": 11,
     "attention_pattern": "hybrid-mamba",
@@ -1267,31 +1766,36 @@ window.DATA.models = [
     "quirk_tags": [
       "MTP"
     ],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [
       {
         "experiment": 5,
         "model_key": "unsloth/qwen3.6-35b-a3b"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "unsloth/Qwen3.8-27B-UD-Q4_K_M",
-    "display_name": "Qwen3.8-27B",
+    "model_key": "unsloth/Qwen3.8-27B-GGUF/mtp-Qwen3.8-27B-Q4_0",
+    "display_name": "mtp-Qwen3.8-27B-Q4_0",
     "family": "Qwen",
     "family_color": "#a76aff",
     "owner_dir": "unsloth",
     "is_unsloth": true,
-    "file_path": "unsloth\\Qwen3.8-27B-GGUF\\Qwen3.8-27B-UD-Q4_K_M.gguf",
-    "file_name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
-    "file_size_bytes": 16464440224,
-    "file_size_human": "15.3 GiB",
-    "quant": "UD-Q4_K_M",
+    "file_path": "unsloth\\Qwen3.8-27B-GGUF\\mtp-Qwen3.8-27B-Q4_0.gguf",
+    "file_name": "mtp-Qwen3.8-27B-Q4_0.gguf",
+    "file_size_bytes": 1369590656,
+    "file_size_human": "1.3 GiB",
+    "quant": "Q4_0",
     "arch": "qwen35",
     "size_label": "27B",
-    "params_count": 27320697856,
-    "params_str": "27.3B",
+    "params_count": 2967501312,
+    "params_str": "3B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 65,
     "n_attn_layers": 17,
     "attention_pattern": "hybrid-mamba",
@@ -1310,7 +1814,58 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/Qwen3.8-27B-UD-Q4_K_M",
+    "display_name": "Qwen3.8-27B",
+    "family": "Qwen",
+    "family_color": "#a76aff",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "unsloth\\Qwen3.8-27B-GGUF\\Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "file_name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "file_size_bytes": 16464440224,
+    "file_size_human": "15.3 GiB",
+    "quant": "UD-Q4_K_M",
+    "arch": "qwen35",
+    "size_label": "27B",
+    "params_count": 27320697856,
+    "params_str": "27.3B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 65,
+    "n_attn_layers": 17,
+    "attention_pattern": "hybrid-mamba",
+    "attention_label": "17/65",
+    "n_heads": 24,
+    "n_kv_heads": 4,
+    "head_dim": 256,
+    "embedding_length": 5120,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 34816,
+    "kv_per_token_q8_human": "34.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 9126805504,
+    "kv_at_ctx_native_q8_human": "8.5 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [
       {
         "experiment": 4,
@@ -1321,25 +1876,27 @@ window.DATA.models = [
         "model_key": "unsloth/qwen3.8-27b"
       }
     ],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
   },
   {
-    "model_key": "unsloth/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002",
+    "model_key": "unsloth/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
     "display_name": "Qwen4-35B-A3B",
     "family": "Qwen",
     "family_color": "#a76aff",
     "owner_dir": "unsloth",
     "is_unsloth": true,
-    "file_path": "unsloth\\Qwen4-35B-A3B-GGUF\\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
-    "file_name": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
-    "file_size_bytes": 23664328800,
-    "file_size_human": "22.0 GiB",
-    "quant": "UD-Q4_K_M",
+    "file_path": "unsloth\\Qwen4-35B-A3B-GGUF\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "file_name": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "file_size_bytes": 32036540704,
+    "file_size_human": "29.8 GiB",
+    "quant": "UD-IQ4_XS",
     "arch": "qwen4exp",
     "size_label": "256x23B",
-    "params_count": 35896231808,
-    "params_str": "35.9B",
+    "params_count": 56376690560,
+    "params_str": "56.4B",
     "params_source": "tensor_count",
+    "params_ple": 20480458752,
     "n_layers": 41,
     "n_attn_layers": 11,
     "attention_pattern": "hybrid-mamba",
@@ -1358,48 +1915,115 @@ window.DATA.models = [
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": true
+    "quirk_tags": [
+      "engram",
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": [
+      1,
+      2
+    ],
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen4-35b-a3b@iq4xs"
+      },
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen4-35b-a3b@iq4xs+e5"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null,
+    "shards": [
+      {
+        "file_name": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "size_human": "19.1 GiB",
+        "params_str": "35.9B"
+      },
+      {
+        "file_name": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "size_human": "10.7 GiB",
+        "params_str": "20.5B"
+      }
+    ],
+    "n_shards_expected": 2
   },
   {
-    "model_key": "unsloth/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002",
-    "display_name": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002",
+    "model_key": "unsloth/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002",
+    "display_name": "Qwen4-35B-A3B",
     "family": "Qwen",
     "family_color": "#a76aff",
     "owner_dir": "unsloth",
     "is_unsloth": true,
-    "file_path": "unsloth\\Qwen4-35B-A3B-GGUF\\Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
-    "file_name": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
-    "file_size_bytes": 11520258240,
-    "file_size_human": "10.7 GiB",
+    "file_path": "unsloth\\Qwen4-35B-A3B-GGUF\\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "file_name": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "file_size_bytes": 35184587040,
+    "file_size_human": "32.8 GiB",
     "quant": "UD-Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 20480458752,
-    "params_str": "20.5B",
+    "arch": "qwen4exp",
+    "size_label": "256x23B",
+    "params_count": 56376690560,
+    "params_str": "56.4B",
     "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
+    "params_ple": 20480458752,
+    "n_layers": 41,
+    "n_attn_layers": 11,
+    "attention_pattern": "hybrid-mamba",
+    "attention_label": "11/41",
+    "n_heads": 16,
+    "n_kv_heads": 2,
+    "head_dim": 256,
+    "embedding_length": 2048,
+    "ctx_native": 1048576,
+    "n_experts": 256,
+    "n_active_experts": 8,
+    "kv_per_token_q8_bytes": 11264,
+    "kv_per_token_q8_human": "11.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 11811160064,
+    "kv_at_ctx_native_q8_human": "11.0 GiB",
     "kv_capped": false,
     "sliding_window": null,
     "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": true
+    "quirk_tags": [
+      "engram",
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": [
+      1,
+      2
+    ],
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen4-35b-a3b"
+      },
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen4-35b-a3b@q4km+e5"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": [
+      "unsloth/qwen4-35b-a3b@iq4xs"
+    ],
+    "shards": [
+      {
+        "file_name": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "size_human": "22.0 GiB",
+        "params_str": "35.9B"
+      },
+      {
+        "file_name": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "size_human": "10.7 GiB",
+        "params_str": "20.5B"
+      }
+    ],
+    "n_shards_expected": 2
   },
   {
     "model_key": "z-lab/Qwen3.8-27B-DFlash2-Q8_0",
@@ -1418,6 +2042,7 @@ window.DATA.models = [
     "params_count": 1924404480,
     "params_str": "1.9B",
     "params_source": "tensor_count",
+    "params_ple": null,
     "n_layers": 5,
     "n_attn_layers": 5,
     "attention_pattern": "sliding-mixed",
@@ -1436,9 +2061,530 @@ window.DATA.models = [
     "kv_capped": true,
     "sliding_window": 2048,
     "kv_per_token_eff_q8_human": "80.0 B",
-    "quirk_tags": [],
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "C:",
     "used_by_experiments": [],
-    "on_disk": true
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Anbeeld/Qwen3-Coder-30B-A3B-DFlash-Q8_0",
+    "display_name": "Qwen3-Coder-30B-A3B-DFlash",
+    "family": "Qwen-Coder",
+    "family_color": "#5b2bbd",
+    "owner_dir": "Anbeeld",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Anbeeld\\Qwen3-Coder-30B-A3B-DFlash-GGUF\\Qwen3-Coder-30B-A3B-DFlash-Q8_0.gguf",
+    "file_name": "Qwen3-Coder-30B-A3B-DFlash-Q8_0.gguf",
+    "file_size_bytes": 509674944,
+    "file_size_human": "486.1 MiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "A3B",
+    "params_count": 473995264,
+    "params_str": "474M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 8,
+    "n_attn_layers": 8,
+    "attention_pattern": "dense",
+    "attention_label": "dense",
+    "n_heads": 32,
+    "n_kv_heads": 4,
+    "head_dim": 128,
+    "embedding_length": 2048,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 8192,
+    "kv_per_token_q8_human": "8.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 2147483648,
+    "kv_at_ctx_native_q8_human": "2.0 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Anbeeld/Qwen3.5-27B-DFlash-Q8_0",
+    "display_name": "Qwen3.5-27B-DFlash",
+    "family": "Qwen 3.5",
+    "family_color": "#9658e8",
+    "owner_dir": "Anbeeld",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Anbeeld\\Qwen3.5-27B-DFlash-GGUF\\Qwen3.5-27B-DFlash-Q8_0.gguf",
+    "file_name": "Qwen3.5-27B-DFlash-Q8_0.gguf",
+    "file_size_bytes": 2272887104,
+    "file_size_human": "2.1 GiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "2.1B",
+    "params_count": 2128682496,
+    "params_str": "2.1B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 6,
+    "n_attn_layers": 6,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 5 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 5120,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 12288,
+    "kv_per_token_q8_human": "12.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 578813952,
+    "kv_at_ctx_native_q8_human": "552.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 4096,
+    "kv_per_token_eff_q8_human": "2.2 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Anbeeld/Qwen3.5-9B-DFlash-GGUF/qwen35-9b-dflash-Q8_0",
+    "display_name": "Qwen3.5 9B DFlash",
+    "family": "Qwen 3.5",
+    "family_color": "#9658e8",
+    "owner_dir": "Anbeeld",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Anbeeld\\Qwen3.5-9B-DFlash-GGUF\\qwen35-9b-dflash-Q8_0.gguf",
+    "file_name": "qwen35-9b-dflash-Q8_0.gguf",
+    "file_size_bytes": 1383767744,
+    "file_size_human": "1.3 GiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "1.3B",
+    "params_count": 1291904512,
+    "params_str": "1.3B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 6,
+    "n_attn_layers": 6,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 5 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 4096,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 12288,
+    "kv_per_token_q8_human": "12.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 578813952,
+    "kv_at_ctx_native_q8_human": "552.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 4096,
+    "kv_per_token_eff_q8_human": "2.2 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Anbeeld/Qwen3.6-27B-DFlash-Q8_0",
+    "display_name": "Qwen3.6 27B DFlash",
+    "family": "Qwen 3.6",
+    "family_color": "#7b3fd8",
+    "owner_dir": "Anbeeld",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Anbeeld\\Qwen3.6-27B-DFlash-GGUF\\Qwen3.6-27B-DFlash-Q8_0.gguf",
+    "file_name": "Qwen3.6-27B-DFlash-Q8_0.gguf",
+    "file_size_bytes": 1849481312,
+    "file_size_human": "1.7 GiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "1.7B",
+    "params_count": 1730213120,
+    "params_str": "1.7B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 5,
+    "n_attn_layers": 5,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "1 full + 4 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 5120,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 10240,
+    "kv_per_token_q8_human": "10.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 553648128,
+    "kv_at_ctx_native_q8_human": "528.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 2048,
+    "kv_per_token_eff_q8_human": "2.1 KiB",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Anbeeld/Qwen3.6-27B-DSpark-Q8_0",
+    "display_name": "Qwen3.6 27B DSpark",
+    "family": "Qwen 3.6",
+    "family_color": "#7b3fd8",
+    "owner_dir": "Anbeeld",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Anbeeld\\Qwen3.6-27B-DSpark-GGUF\\Qwen3.6-27B-DSpark-Q8_0.gguf",
+    "file_name": "Qwen3.6-27B-DSpark-Q8_0.gguf",
+    "file_size_bytes": 3335439680,
+    "file_size_human": "3.1 GiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "3.1B",
+    "params_count": 3128756737,
+    "params_str": "3.1B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 5,
+    "n_attn_layers": 5,
+    "attention_pattern": "dense",
+    "attention_label": "dense",
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 5120,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 10240,
+    "kv_per_token_q8_human": "10.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 2684354560,
+    "kv_at_ctx_native_q8_human": "2.5 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "Diffuspace/Clover-35B-A3B-Preview-Q4_K_M-mainline",
+    "display_name": "Clover-35B-A3B-Preview",
+    "family": "Other",
+    "family_color": "#888",
+    "owner_dir": "Diffuspace",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\Diffuspace\\Clover-35B-A3B-Preview-GGUF\\Clover-35B-A3B-Preview-Q4_K_M-mainline.gguf",
+    "file_name": "Clover-35B-A3B-Preview-Q4_K_M-mainline.gguf",
+    "file_size_bytes": 22995041120,
+    "file_size_human": "21.4 GiB",
+    "quant": "Q4_K_M",
+    "arch": "clover_moe",
+    "size_label": "35B-A3B",
+    "params_count": 34660610688,
+    "params_str": "34.7B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 40,
+    "n_attn_layers": 10,
+    "attention_pattern": "hybrid-mamba",
+    "attention_label": "10/40",
+    "n_heads": 16,
+    "n_kv_heads": 2,
+    "head_dim": 256,
+    "embedding_length": 2048,
+    "ctx_native": 131072,
+    "n_experts": 256,
+    "n_active_experts": 8,
+    "kv_per_token_q8_bytes": 10240,
+    "kv_per_token_q8_human": "10.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 1342177280,
+    "kv_at_ctx_native_q8_human": "1.2 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "guideboardlabs/SenseNova-Loop-9B-Preview-Q4_K_M",
+    "display_name": "SenseNova-Loop-9B-Preview-Q4_K_M",
+    "family": "Other",
+    "family_color": "#888",
+    "owner_dir": "guideboardlabs",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\guideboardlabs\\SenseNova-Loop-9B-Preview-GGUF\\SenseNova-Loop-9B-Preview-Q4_K_M.gguf",
+    "file_name": "SenseNova-Loop-9B-Preview-Q4_K_M.gguf",
+    "file_size_bytes": 5628723360,
+    "file_size_human": "5.2 GiB",
+    "quant": "Q4_K_M",
+    "arch": "sensenova_loop",
+    "size_label": "9.0B",
+    "params_count": 8956949376,
+    "params_str": "9B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 56,
+    "n_attn_layers": 14,
+    "attention_pattern": "hybrid-mamba",
+    "attention_label": "14/56",
+    "n_heads": 16,
+    "n_kv_heads": 4,
+    "head_dim": 256,
+    "embedding_length": 4096,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 28672,
+    "kv_per_token_q8_human": "28.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 7516192768,
+    "kv_at_ctx_native_q8_human": "7.0 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "sensenova/sensenova-loop-9b-preview"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "maternion/Inkling-2-Mini-DFlash2-Draft-Q8_0",
+    "display_name": "Inkling 2 Mini DFlash2",
+    "family": "Inkling",
+    "family_color": "#eab308",
+    "owner_dir": "maternion",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\maternion\\Inkling-2-Mini-DFlash2-GGUF\\Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf",
+    "file_name": "Inkling-2-Mini-DFlash2-Draft-Q8_0.gguf",
+    "file_size_bytes": 537695136,
+    "file_size_human": "512.8 MiB",
+    "quant": "Q8_0",
+    "arch": "dflash",
+    "size_label": "Mini",
+    "params_count": 494491136,
+    "params_str": "494M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 5,
+    "n_attn_layers": 5,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "0 full + 5 sliding",
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 2304,
+    "ctx_native": 1048576,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 10240,
+    "kv_per_token_q8_human": "10.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 20971520,
+    "kv_at_ctx_native_q8_human": "20.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 2048,
+    "kv_per_token_eff_q8_human": "20.0 B",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "unsloth/Qwen3.5-27B-MTP-GGUF/Qwen3.5-27B-Q4_K_M",
+    "display_name": "Qwen3.5-27B",
+    "family": "Qwen 3.5",
+    "family_color": "#9658e8",
+    "owner_dir": "unsloth",
+    "is_unsloth": true,
+    "file_path": "D:\\models\\unsloth\\Qwen3.5-27B-MTP-GGUF\\Qwen3.5-27B-Q4_K_M.gguf",
+    "file_name": "Qwen3.5-27B-Q4_K_M.gguf",
+    "file_size_bytes": 17106773056,
+    "file_size_human": "15.9 GiB",
+    "quant": "Q4_K_M",
+    "arch": "qwen35",
+    "size_label": "27B",
+    "params_count": 27320697856,
+    "params_str": "27.3B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 65,
+    "n_attn_layers": 17,
+    "attention_pattern": "hybrid-mamba",
+    "attention_label": "17/65",
+    "n_heads": 24,
+    "n_kv_heads": 4,
+    "head_dim": 256,
+    "embedding_length": 5120,
+    "ctx_native": 262144,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 34816,
+    "kv_per_token_q8_human": "34.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 9126805504,
+    "kv_at_ctx_native_q8_human": "8.5 GiB",
+    "kv_capped": false,
+    "sliding_window": null,
+    "kv_per_token_eff_q8_human": null,
+    "quirk_tags": [
+      "MTP"
+    ],
+    "kind": "model",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "unsloth/qwen3.5-27b"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "XHToken/Spark-X2.6-4B-DSpark",
+    "display_name": "Spark-X2.6-4B-DSpark",
+    "family": "Other",
+    "family_color": "#888",
+    "owner_dir": "XHToken",
+    "is_unsloth": false,
+    "file_path": "D:\\models\\XHToken\\Spark-X2.6-4B-DSpark-GGUF\\Spark-X2.6-4B-DSpark.gguf",
+    "file_name": "Spark-X2.6-4B-DSpark.gguf",
+    "file_size_bytes": 1254293728,
+    "file_size_human": "1.2 GiB",
+    "quant": "?",
+    "arch": "dflash",
+    "size_label": "624M",
+    "params_count": 624416001,
+    "params_str": "624M",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 5,
+    "n_attn_layers": 5,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "0 full + 5 sliding",
+    "n_heads": 16,
+    "n_kv_heads": 4,
+    "head_dim": 256,
+    "embedding_length": 2560,
+    "ctx_native": 1048576,
+    "n_experts": null,
+    "n_active_experts": null,
+    "kv_per_token_q8_bytes": 10240,
+    "kv_per_token_q8_human": "10.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 5242880,
+    "kv_at_ctx_native_q8_human": "5.0 MiB",
+    "kv_capped": true,
+    "sliding_window": 512,
+    "kv_per_token_eff_q8_human": "5.0 B",
+    "quirk_tags": [
+      "drafter"
+    ],
+    "kind": "drafter",
+    "shard": null,
+    "storage": "D:",
+    "used_by_experiments": [],
+    "on_disk": true,
+    "replaced_by": null
+  },
+  {
+    "model_key": "models_inkling/Inkling-2-Mini-UD-Q4_K_XL",
+    "display_name": "Inkling-2-Mini",
+    "family": "Inkling",
+    "family_color": "#eab308",
+    "owner_dir": "models_inkling",
+    "is_unsloth": false,
+    "file_path": "models_inkling\\Inkling-2-Mini-UD-Q4_K_XL.gguf",
+    "file_name": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+    "file_size_bytes": 17629760736,
+    "file_size_human": "16.4 GiB",
+    "quant": "UD-Q4_K_XL",
+    "arch": "inkling2_loop",
+    "size_label": "128x1.8B",
+    "params_count": 26070390272,
+    "params_str": "26.1B",
+    "params_source": "tensor_count",
+    "params_ple": null,
+    "n_layers": 24,
+    "n_attn_layers": 24,
+    "attention_pattern": "sliding-mixed",
+    "attention_label": "4 full + 20 sliding",
+    "n_heads": 24,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "embedding_length": 2304,
+    "ctx_native": 1048576,
+    "n_experts": 128,
+    "n_active_experts": 8,
+    "kv_per_token_q8_bytes": 49152,
+    "kv_per_token_q8_human": "48.0 KiB",
+    "kv_at_ctx_native_q8_bytes": 8631877632,
+    "kv_at_ctx_native_q8_human": "8.0 GiB",
+    "kv_capped": true,
+    "sliding_window": 1024,
+    "kv_per_token_eff_q8_human": "8.0 KiB",
+    "quirk_tags": [],
+    "kind": "model",
+    "shard": null,
+    "storage": "C:",
+    "used_by_experiments": [
+      {
+        "experiment": 5,
+        "model_key": "thinkingmachines/inkling-2-mini-ud-q4_k_xl"
+      }
+    ],
+    "on_disk": true,
+    "replaced_by": null
   },
   {
     "model_key": "bartowski/Nanbeige_Nanbeige4.3-33B-Q4_K_M",
@@ -1482,7 +2628,12 @@ window.DATA.models = [
         "model_key": "nanbeige/nanbeige4.3-33b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Qwen3.5-27B-Q4_K_M",
@@ -1526,7 +2677,14 @@ window.DATA.models = [
         "model_key": "qwen/qwen3.5-27b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": [
+      "unsloth/qwen3.5-27b"
+    ]
   },
   {
     "model_key": "lmstudio-community/Qwen3.5-9B-Q4_K_M",
@@ -1574,7 +2732,12 @@ window.DATA.models = [
         "model_key": "qwen/qwen3.5-9b@q4_k_m"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Qwen3.5-9B-Q6_K",
@@ -1622,7 +2785,12 @@ window.DATA.models = [
         "model_key": "qwen/qwen3.5-9b@q6_k"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Qwen3.6-35B-A3B-Q4_K_M",
@@ -1666,7 +2834,12 @@ window.DATA.models = [
         "model_key": "lmstudio-community/qwen3.6-35b-a3b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00001-of-00006",
@@ -1677,13 +2850,13 @@ window.DATA.models = [
     "is_unsloth": false,
     "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00001-of-00006.gguf",
     "file_name": "sarvam-30b-Q4_K_M.gguf-00001-of-00006.gguf",
-    "file_size_bytes": 3920955744,
-    "file_size_human": "3.7 GiB",
+    "file_size_bytes": 19570785664,
+    "file_size_human": "18.2 GiB",
     "quant": "Q4_K_M",
     "arch": "bailingmoe2",
     "size_label": "30B",
-    "params_count": 6179292032,
-    "params_str": "6.2B",
+    "params_count": 32152650368,
+    "params_str": "32.2B",
     "params_source": "tensor_count",
     "n_layers": 19,
     "n_attn_layers": 19,
@@ -1710,202 +2883,49 @@ window.DATA.models = [
         "model_key": "sarvamai/sarvam-30b"
       }
     ],
-    "on_disk": false
-  },
-  {
-    "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00002-of-00006",
-    "display_name": "sarvam-30b-Q4_K_M.gguf-00002-of-00006",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "sarvamai",
-    "is_unsloth": false,
-    "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00002-of-00006.gguf",
-    "file_name": "sarvam-30b-Q4_K_M.gguf-00002-of-00006.gguf",
-    "file_size_bytes": 3585809856,
-    "file_size_human": "3.3 GiB",
-    "quant": "Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 6096454656,
-    "params_str": "6.1B",
-    "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
-    "kv_capped": false,
-    "sliding_window": null,
-    "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
-  },
-  {
-    "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00003-of-00006",
-    "display_name": "sarvam-30b-Q4_K_M.gguf-00003-of-00006",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "sarvamai",
-    "is_unsloth": false,
-    "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00003-of-00006.gguf",
-    "file_name": "sarvam-30b-Q4_K_M.gguf-00003-of-00006.gguf",
-    "file_size_bytes": 3700365408,
-    "file_size_human": "3.4 GiB",
-    "quant": "Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 6060798720,
-    "params_str": "6.1B",
-    "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
-    "kv_capped": false,
-    "sliding_window": null,
-    "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
-  },
-  {
-    "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00004-of-00006",
-    "display_name": "sarvam-30b-Q4_K_M.gguf-00004-of-00006",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "sarvamai",
-    "is_unsloth": false,
-    "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00004-of-00006.gguf",
-    "file_name": "sarvam-30b-Q4_K_M.gguf-00004-of-00006.gguf",
-    "file_size_bytes": 3885293184,
-    "file_size_human": "3.6 GiB",
-    "quant": "Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 6637519872,
-    "params_str": "6.6B",
-    "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
-    "kv_capped": false,
-    "sliding_window": null,
-    "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
-  },
-  {
-    "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00005-of-00006",
-    "display_name": "sarvam-30b-Q4_K_M.gguf-00005-of-00006",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "sarvamai",
-    "is_unsloth": false,
-    "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00005-of-00006.gguf",
-    "file_name": "sarvam-30b-Q4_K_M.gguf-00005-of-00006.gguf",
-    "file_size_bytes": 3867549056,
-    "file_size_human": "3.6 GiB",
-    "quant": "Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 6095926272,
-    "params_str": "6.1B",
-    "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
-    "kv_capped": false,
-    "sliding_window": null,
-    "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
-  },
-  {
-    "model_key": "sarvamai/sarvam-30b-Q4_K_M.gguf-00006-of-00006",
-    "display_name": "sarvam-30b-Q4_K_M.gguf-00006-of-00006",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "sarvamai",
-    "is_unsloth": false,
-    "file_path": "sarvamai\\sarvam-30b-gguf\\sarvam-30b-Q4_K_M.gguf-00006-of-00006.gguf",
-    "file_name": "sarvam-30b-Q4_K_M.gguf-00006-of-00006.gguf",
-    "file_size_bytes": 610812416,
-    "file_size_human": "582.5 MiB",
-    "quant": "Q4_K_M",
-    "arch": "?",
-    "size_label": null,
-    "params_count": 1082658816,
-    "params_str": "1.1B",
-    "params_source": "tensor_count",
-    "n_layers": null,
-    "n_attn_layers": null,
-    "attention_pattern": "dense",
-    "attention_label": "dense",
-    "n_heads": null,
-    "n_kv_heads": null,
-    "head_dim": null,
-    "embedding_length": null,
-    "ctx_native": null,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": null,
-    "kv_per_token_q8_human": null,
-    "kv_at_ctx_native_q8_bytes": null,
-    "kv_at_ctx_native_q8_human": null,
-    "kv_capped": false,
-    "sliding_window": null,
-    "kv_per_token_eff_q8_human": null,
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": [
+      1,
+      6
+    ],
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null,
+    "shards": [
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00001-of-00006.gguf",
+        "size_human": "3.7 GiB",
+        "params_str": "6.2B"
+      },
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00002-of-00006.gguf",
+        "size_human": "3.3 GiB",
+        "params_str": "6.1B"
+      },
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00003-of-00006.gguf",
+        "size_human": "3.4 GiB",
+        "params_str": "6.1B"
+      },
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00004-of-00006.gguf",
+        "size_human": "3.6 GiB",
+        "params_str": "6.6B"
+      },
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00005-of-00006.gguf",
+        "size_human": "3.6 GiB",
+        "params_str": "6.1B"
+      },
+      {
+        "file_name": "sarvam-30b-Q4_K_M.gguf-00006-of-00006.gguf",
+        "size_human": "582.5 MiB",
+        "params_str": "1.1B"
+      }
+    ],
+    "n_shards_expected": 6,
+    "params_ple": null
   },
   {
     "model_key": "unsloth/Devstral-Small-2-24B-Instruct-2512-UD-Q4_K_XL",
@@ -1957,7 +2977,12 @@ window.DATA.models = [
         "model_key": "devstral-small-2-24b-instruct-2512"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Ministral-3-14B-Instruct-2512-Q4_K_S",
@@ -2005,7 +3030,12 @@ window.DATA.models = [
         "model_key": "Ministral-3-14B-Instruct-2512"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Ministral-3-14B-Reasoning-2512-Q4_K_S",
@@ -2053,7 +3083,12 @@ window.DATA.models = [
         "model_key": "Ministral-3-14B-Reasoning-2512"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-UD-Q4_K_XL",
@@ -2105,7 +3140,12 @@ window.DATA.models = [
         "model_key": "mistralai/mistral-small-3.2-24b-instruct-2506"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Nemotron-3-Nano-30B-A3B-Q4_K_S",
@@ -2149,7 +3189,12 @@ window.DATA.models = [
         "model_key": "nvidia/nemotron-3-nano-30b-a3b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_S",
@@ -2193,7 +3238,12 @@ window.DATA.models = [
         "model_key": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Olmo-3.1-32B-Instruct-Q4_K_M",
@@ -2237,7 +3287,12 @@ window.DATA.models = [
         "model_key": "allenai/olmo-3.1-32b-instruct"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": true,
+    "storage": "E: (archiwum)",
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Qwen3.5-9B-Q4_K_M",
@@ -2285,7 +3340,12 @@ window.DATA.models = [
         "model_key": "unsloth/qwen3.5-9b@q4_k_m"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Qwen3.5-9B-Q6_K",
@@ -2337,50 +3397,18 @@ window.DATA.models = [
         "model_key": "unsloth/qwen3.5-9b@q6_k"
       }
     ],
-    "on_disk": false
-  },
-  {
-    "model_key": "XHToken/Spark-X2.6-4B-DSpark",
-    "display_name": "Checkpoint",
-    "family": "Other",
-    "family_color": "#888",
-    "owner_dir": "XHToken",
-    "is_unsloth": false,
-    "file_path": "XHToken\\Spark-X2.6-4B-DSpark-GGUF\\Spark-X2.6-4B-DSpark.gguf",
-    "file_name": "Spark-X2.6-4B-DSpark.gguf",
-    "file_size_bytes": 1254293824,
-    "file_size_human": "1.2 GiB",
-    "quant": "?",
-    "arch": "dflash",
-    "size_label": "624M",
-    "params_count": 624416001,
-    "params_str": "624M",
-    "params_source": "tensor_count",
-    "n_layers": 5,
-    "n_attn_layers": 5,
-    "attention_pattern": "sliding-mixed",
-    "attention_label": "0 full + 5 sliding",
-    "n_heads": 16,
-    "n_kv_heads": 4,
-    "head_dim": 256,
-    "embedding_length": 2560,
-    "ctx_native": 1048576,
-    "n_experts": null,
-    "n_active_experts": null,
-    "kv_per_token_q8_bytes": 10240,
-    "kv_per_token_q8_human": "10.0 KiB",
-    "kv_at_ctx_native_q8_bytes": 5242880,
-    "kv_at_ctx_native_q8_human": "5.0 MiB",
-    "kv_capped": true,
-    "sliding_window": 512,
-    "kv_per_token_eff_q8_human": "5.0 B",
-    "quirk_tags": [],
-    "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": [
+      "unsloth/qwen3.5-9b-mtpfile@q6_k"
+    ]
   },
   {
     "model_key": "AtomicChat/SenseNova-Loop-9B-Preview-Q6_K",
-    "display_name": "Model",
+    "display_name": "SenseNova-Loop-9B-Preview-Q6_K",
     "family": "Other",
     "family_color": "#888",
     "owner_dir": "AtomicChat",
@@ -2415,7 +3443,12 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-12B-it-Q4_K_M",
@@ -2463,7 +3496,12 @@ window.DATA.models = [
         "model_key": "gemma-4-12b-it"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-12B-it-Q6_K",
@@ -2511,7 +3549,12 @@ window.DATA.models = [
         "model_key": "gemma-4-12b-it@q6_k"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-12B-it-QAT-Q4_0",
@@ -2559,7 +3602,12 @@ window.DATA.models = [
         "model_key": "gemma-4-12b-it-qat@q4_0"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Qwen3.6-35B-A3B-UD-Q4_K_S",
@@ -2607,7 +3655,12 @@ window.DATA.models = [
         "model_key": "unsloth/qwen3.6-35b-a3b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Bonsai-27B-Q1_0",
@@ -2651,7 +3704,12 @@ window.DATA.models = [
         "model_key": "prism-ml/bonsai-27b@q1_0"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/ERNIE-4.5-21B-A3B-PT-Q4_K_M",
@@ -2695,7 +3753,12 @@ window.DATA.models = [
         "model_key": "lmstudio-community/ernie-4.5-21b-a3b-pt"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-E2B-it-Q4_K_M",
@@ -2745,7 +3808,12 @@ window.DATA.models = [
         "model_key": "gemma-4-e2b-it"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/gemma-4-E4B-it-Q4_K_M",
@@ -2795,7 +3863,12 @@ window.DATA.models = [
         "model_key": "gemma-4-e4b-it"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-Q4_K_M",
@@ -2843,7 +3916,12 @@ window.DATA.models = [
         "model_key": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/GLM-4.7-Flash-UD-Q4_K_XL",
@@ -2895,7 +3973,12 @@ window.DATA.models = [
         "model_key": "unsloth/glm-4.7-flash"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/LFM2.5-8B-A1B-UD-Q6_K_XL",
@@ -2939,7 +4022,12 @@ window.DATA.models = [
         "model_key": "LFM2.5-8B-A1B"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/North-Mini-Code-1.0-UD-Q4_K_S",
@@ -2983,7 +4071,12 @@ window.DATA.models = [
         "model_key": "unsloth/north-mini-code-1.0"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/phi-4-Q4_K_M",
@@ -3022,7 +4115,12 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/ERNIE-4.5-21B-A3B-Thinking-Q4_K_M",
@@ -3061,11 +4159,16 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-Q4_K_M",
-    "display_name": "Lmstudio Community_Nn",
+    "display_name": "NVIDIA-Nemotron-3-Nano-4B-Q4_K_M",
     "family": "Nemotron",
     "family_color": "#7ed957",
     "owner_dir": "lmstudio-community",
@@ -3109,7 +4212,12 @@ window.DATA.models = [
         "model_key": "nvidia/nemotron-3-nano-4b"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/phi-4-Q5_K_M",
@@ -3153,7 +4261,12 @@ window.DATA.models = [
         "model_key": "phi-4"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Phi-4-mini-instruct-Q6_K",
@@ -3197,7 +4310,12 @@ window.DATA.models = [
         "model_key": "phi-4-mini-instruct"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Phi-4-mini-reasoning-UD-Q6_K_XL",
@@ -3241,7 +4359,12 @@ window.DATA.models = [
         "model_key": "phi-4-mini-reasoning"
       }
     ],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Phi-4-reasoning-plus-UD-Q5_K_XL",
@@ -3280,7 +4403,12 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Ministral-3-14B-Reasoning-2512-Q4_K_M",
@@ -3319,7 +4447,12 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "lmstudio-community/Qwen3.6-27B-Q4_K_M",
@@ -3358,7 +4491,12 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   },
   {
     "model_key": "unsloth/Qwen3.6-27B-Q4_K_S",
@@ -3397,6 +4535,11 @@ window.DATA.models = [
     "kv_per_token_eff_q8_human": null,
     "quirk_tags": [],
     "used_by_experiments": [],
-    "on_disk": false
+    "on_disk": false,
+    "kind": "model",
+    "shard": null,
+    "archived": false,
+    "storage": null,
+    "replaced_by": null
   }
 ];
