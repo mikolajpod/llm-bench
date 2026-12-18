@@ -26,6 +26,11 @@
     const COL_W = 58;
     // Etap 5 32k view (2026-11-14): rows carrying avg_grade_16k get a Δ-vs-16k column + a 16k tick on the bar
     const has16 = leaderboard.some(r => r.avg_grade_16k != null);
+    // 2026-12-18: tokens/wall columns show the MEAN per answer when the rows carry it — the same measure as the
+    // "Quality vs Speed" scatter x axis (median here vs mean there made a model look 8 s in the table, 13 s on the chart)
+    const useMean = leaderboard.some(r => r.mean_wall_seconds != null);
+    const tokKey = useMean ? "mean_predicted_n" : "median_predicted_n";
+    const wallKey = useMean ? "mean_wall_seconds" : "median_wall_seconds";
     const PAD_RIGHT = (has16 ? 5 : 4) * COL_W + 12;
     const H = PAD_TOP + leaderboard.length * ROW + PAD_BOTTOM;
     const BAR_W = W - PAD_LEFT - PAD_RIGHT;
@@ -66,8 +71,8 @@
       { label: "avg",     key: "avg_grade" },
       ...(has16 ? [{ label: `Δ ${opts.baseLabel || "16k"}`, key: "delta_16k" }] : []),
       { label: "tok/s",   key: "median_decode_tps" },
-      { label: "tokenów", key: "median_predicted_n" },
-      { label: "wall s",  key: "median_wall_seconds" },
+      { label: useMean ? "ø tok." : "tokenów", key: tokKey, tip: useMean ? "średnia liczba tokenów na odpowiedź (jak oś X wykresu)" : null },
+      { label: useMean ? "ø wall s" : "wall s",  key: wallKey, tip: useMean ? "średni czas na odpowiedź (jak oś X wykresu „czas / odpowiedź”)" : null },
     ];
     const COLS_X0 = PAD_LEFT + BAR_W + 8;
     const arrow = d => d === "asc" ? "↑" : "↓";
@@ -78,6 +83,7 @@
         style: "cursor: pointer",
       }, svg);
       g.addEventListener("click", () => onSortClick(c.key));
+      if (c.tip) el("title", {}, g).textContent = c.tip;
       const isActive = c.key === currentSort;
       // Arrow goes on the LEFT (label is right-aligned, so label stays anchored at the
       // column's right edge regardless of active state — only the arrow shifts in/out).
@@ -143,8 +149,8 @@
         ...(has16 ? [row.delta_16k == null ? "—" : (Math.abs(row.delta_16k) < 0.005 ? "0" :
                      (row.delta_16k > 0 ? "+" : "") + row.delta_16k.toFixed(2))] : []),
         row.median_decode_tps != null ? row.median_decode_tps.toFixed(1) : "—",
-        row.median_predicted_n != null ? String(row.median_predicted_n) : "—",
-        row.median_wall_seconds != null ? row.median_wall_seconds.toFixed(1) + "s" : "—",
+        row[tokKey] != null ? String(Math.round(row[tokKey])) : "—",
+        row[wallKey] != null ? row[wallKey].toFixed(1) + "s" : "—",
       ];
       values.forEach((v, ci) => {
         el("text", {

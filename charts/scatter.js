@@ -86,6 +86,7 @@
       };
     });
 
+    let legendBox = null;
     if (opts.frontier === "low" || opts.frontier === "high") {
       // walk from the cheap end ("low": small x is better, "high": big x is better); a point is on the
       // front if it beats on grade every point that is better than it on x
@@ -97,6 +98,9 @@
       }
       const d = front.map((p, i) => (i ? `H${p.cx}V${p.cy}` : `M${p.cx},${p.cy}`)).join("");
       el("path", { d, fill: "none", stroke: "#6aa6ff", "stroke-width": 2, "stroke-dasharray": "6 4", opacity: 0.85 }, svg);
+      const LEG = "- - - front Pareto: nikt nie jest lepszy i jednocześnie szybszy", lw = LEG.length * 11 * 0.56;
+      legendBox = opts.frontier === "low" ? { x1: W - PAD.r - lw, x2: W - PAD.r, y1: PAD.t, y2: PAD.t + 16 }
+                                          : { x1: PAD.l + 8, x2: PAD.l + 8 + lw, y1: PAD.t, y2: PAD.t + 16 };
       el("text", { x: opts.frontier === "low" ? W - PAD.r : PAD.l + 8, y: PAD.t + 12,
                    "text-anchor": opts.frontier === "low" ? "end" : "start", class: "sc-axis-text" }, svg).textContent =
         "- - - front Pareto: nikt nie jest lepszy i jednocześnie szybszy";
@@ -121,7 +125,13 @@
     // nudges; if nothing fits, keep the label but hidden (revealed on hover).
     const FS = 9.5, CW = FS * 0.56, LH = 12;
     const placed = [];
-    const hit = b => placed.some(q => b.x1 < q.x2 && b.x2 > q.x1 && b.y1 < q.y2 && b.y2 > q.y1);
+    // 2026-12-18: dots (other than the label's own) and the Pareto legend are obstacles too — labels used to be
+    // drawn across neighbouring points
+    const DOT = R + 1;
+    const dots = pts.map(p => ({ p, x1: p.cx - DOT, x2: p.cx + DOT, y1: p.cy - DOT, y2: p.cy + DOT }));
+    if (legendBox) placed.push(legendBox);
+    const ov = (b, q) => b.x1 < q.x2 && b.x2 > q.x1 && b.y1 < q.y2 && b.y2 > q.y1;
+    const hit = (b, self) => placed.some(q => ov(b, q)) || (self && dots.some(d => d.p !== self && ov(b, d)));
     const inB = b => b.y1 >= PAD.t && b.y2 <= H - PAD.b &&
       ((b.side === "r" && b.x2 <= W - PAD.r) || (b.side === "l" && b.x1 >= PAD.l));
 
@@ -132,15 +142,24 @@
       const x2 = side === "r" ? tx + w : tx;
       return { side, dy, tx, ly, x1, x2, y1: ly - FS, y2: ly + 3 };
     }
-    const CANDS = [["r", 0], ["l", 0], ["r", -LH], ["r", LH], ["l", -LH], ["l", LH]];
+    // 2026-12-18: farther vertical nudges (with leader lines) — in dense views (stage "all", 56 points) the 6 close
+    // spots left ~1/3 of the labels hidden (now ~1/6; zoom 2× shows all)
+    const CANDS = [["r", 0], ["l", 0]];
+    for (const k of [1, 2, 3]) for (const side of ["r", "l"]) CANDS.push([side, -k * LH], [side, k * LH]);
 
-    for (const p of pts) {
+    // Pareto-front points label first (they are the ones the chart is about), then leaderboard order
+    for (const p of [...pts.filter(q => q.onFront), ...pts.filter(q => !q.onFront)]) {
       let chosen = null, fallback = null;
       for (const [side, dy] of CANDS) {
         const b = boxFor(p, side, dy);
         if (!inB(b)) continue;
         if (!fallback) fallback = b;          // first in-bounds spot, even if it collides
-        if (!hit(b)) { chosen = b; break; }
+        if (!hit(b, p)) { chosen = b; break; }
+      }
+      // no spot clear of dots: accept one that only crosses dots (still never another label)
+      if (!chosen) for (const [side, dy] of CANDS) {
+        const b = boxFor(p, side, dy);
+        if (inB(b) && !hit(b, null)) { chosen = b; break; }
       }
       const b = chosen || fallback || boxFor(p, "r", 0);
       const hidden = !chosen;
@@ -165,5 +184,20 @@
     }
 
     return svg;
+  };
+
+  // 2026-12-18: hovering a leaderboard row (.lb-bar[data-model]) highlights the same model's point on the scatter
+  // and reveals its label even when de-collision hid it — so a row can always be found on the chart.
+  window.linkLeaderboardScatter = function (lbContainer, scContainer) {
+    for (const row of lbContainer.querySelectorAll(".lb-bar")) {
+      const find = () => [...scContainer.querySelectorAll(".sc-point")].find(g => g.dataset.model === row.dataset.model);
+      row.addEventListener("mouseenter", () => {
+        const g = find();
+        if (!g) return;
+        g.ownerSVGElement.appendChild(g);
+        g.classList.add("hl", "lnk");
+      });
+      row.addEventListener("mouseleave", () => { const g = find(); if (g) g.classList.remove("hl", "lnk"); });
+    }
   };
 })();

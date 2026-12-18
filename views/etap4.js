@@ -91,7 +91,7 @@
 
     const DEFAULT_DIR = {
       avg_grade: "desc", median_decode_tps: "desc",
-      median_predicted_n: "desc", median_wall_seconds: "asc",
+      median_predicted_n: "desc", median_wall_seconds: "asc", mean_wall_seconds: "asc", mean_predicted_n: "desc",
     };
     const state = { stage: APP_STATE.get("stage", "no_thinking"), sortBy: "avg_grade", sortDir: "desc",
                     vbX: APP_STATE.get("vbX", "mean_wall_seconds"), vbZoom: APP_STATE.get("vbZoom", false) };
@@ -413,6 +413,7 @@
         xLog: true, frontier: vb.frontier || "low", tooltipExtra: vb.extra,
         hScale: state.vbZoom ? 2 : 1,
       });
+      linkLeaderboardScatter(document.getElementById("lb-container"), document.getElementById("vb-container"));
       renderHeatmap(document.getElementById("hm-container"), sortedData, modelMeta, prompts, { onClick: openCellDrawer });
       renderTruncHeatmap(document.getElementById("tr-container"), sortedData, modelMeta, prompts, { onClick: openCellDrawer });
     }

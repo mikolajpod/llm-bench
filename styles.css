@@ -278,6 +278,8 @@ button:hover { background: var(--bg-hover); }
 .sc-label-hidden { display: none; }
 .sc-point:hover .sc-label-hidden { display: block; }
 .sc-point.hl .sc-label { fill: var(--fg); font-weight: 600; }
+.sc-point.lnk .sc-label-hidden { display: block; }
+.sc-point.lnk circle { stroke: var(--fg); stroke-width: 2; }
 .sc-leader { stroke: var(--fg-3); stroke-width: 0.75; opacity: 0.45; }
 
 /* Drawer / detail */
